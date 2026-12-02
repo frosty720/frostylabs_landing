@@ -10,22 +10,51 @@
     "features": "功能",
     "pricing": "定价",
     "about": "关于",
-    "product": "产品",
-    "capabilities": "能力",
     "roadmap": "路线图",
     "docs": "文档",
-    "launchApp": "FrostyFi 应用",
     "github": "GitHub",
     "twitter": "Twitter",
-    "blog": "博客"
+    "blog": "博客",
+    "agents": "FrostyFi Agents",
+    "hedgeFunds": "Hedge Funds",
+    "frosty": "$FROSTY",
+    "ctaAgents": "Agents",
+    "ctaFunds": "Hedge Funds"
   },
   "hero": {
-    "headline": "构建在链上<accent>赚取收益</accent>的 AI 智能体",
-    "badge": "已在 Base 上线",
-    "title": "构建自主的链上智能体",
-    "description": "面向链上行动的 AI 智能体的可视化平台。描述它、可视化构建它、部署它——通过 x402 按次调用付费的工作流。",
-    "launchApp": "FrostyFi 应用",
-    "watchDemo": "观看演示"
+    "badge": "两个平台 · 已在 Base 上线",
+    "headline": "AI 智能体与对冲基金，<accent>尽在链上</accent>",
+    "description": "FrostyLabs 打造了两个平台：在 FrostyFi Agents 构建能赚取收益的 AI 智能体，在 FrostyFi Hedge Funds 创建或投资代币化对冲基金。一个代币 $FROSTY 将两者连接起来。",
+    "platforms": {
+      "agents": {
+        "label": "FrostyFi Agents · app.frostylabs.ai",
+        "title": "构建能赚取收益的 AI 智能体",
+        "body": "描述一个智能体，在可视化画布上构建并部署它。它的工作流通过 x402 按次调用收费。",
+        "points": [
+          "可视化工作流构建器，由 AI 起草工作流",
+          "兑换、永续合约与代币化股票，尽在同一画布",
+          "链上身份，签名始终由你自己掌控"
+        ],
+        "cta": "打开 FrostyFi Agents",
+        "videoLabel": "在可视化画布上实时运行的 FrostyFi 智能体"
+      },
+      "funds": {
+        "label": "FrostyFi Hedge Funds · frostyfi.fund",
+        "title": "创建或投资链上对冲基金",
+        "body": "基金交易股票、加密资产和永续合约，并让持仓赚取收益。每只基金都是一个你可以持有的代币。",
+        "points": [
+          "每只基金的规则都在链上，申购和赎回均使用 USDC",
+          "每天自动复投的收益金库，并带有自动对冲",
+          "任意股票、ETF 或加密交易对的研究报告"
+        ],
+        "cta": "打开 FrostyFi Hedge Funds",
+        "videoLabel": "FrostyFi Hedge Funds 的基金交易台：价格图表、基金持仓和股票买入单"
+      }
+    },
+    "tokenStrip": {
+      "text": "即将在 BaseStonk 上线的 <strong>$FROSTY</strong> 连接两个平台：用各平台的收入回购、向持有者发放 USDC 奖励，以及支付研究费用。",
+      "link": "查看代币"
+    }
   },
   "stats": {
     "aiModels": "AI 模型",
@@ -476,14 +505,15 @@
   },
   "roadmapSection": {
     "eyebrow": "路线图",
-    "heading": "FrostyFi 的",
+    "heading": "FrostyLabs 的",
     "headingHighlight": "前进方向",
-    "description": "很多功能今天就已上线。以下是已上线的、我们接下来正在构建的，以及更长远的布局——包括我们自己的模型与代币。",
+    "description": "很多功能今天就已上线。以下是已上线的、我们接下来正在构建的，以及更长远的布局。",
     "phases": [
       {
         "label": "已上线",
         "title": "今日可用",
         "items": [
+          "FrostyFi Hedge Funds：代币化基金、收益金库、自动对冲与研究",
           "可视化工作流构建器 + AI 工作流生成",
           "EVM DEX 节点——Uniswap、SushiSwap 与 PancakeSwap（兑换 + 流动性，多链）",
           "Hyperliquid——永续合约、现货及 HIP-3 全天候代币化股票、外汇与黄金",
@@ -496,6 +526,8 @@
         "label": "接下来",
         "title": "正在开发",
         "items": [
+          "$FROSTY 在 BaseStonk 上线，与 USDC 配对。两个平台的任何功能都不需要它",
+          "用 FROSTY 支付研究费用",
           "一个工作流专家模型——经过微调，可根据平实语言描述起草并调试智能体",
           "更多集成与链上操作，以稳定节奏持续发布",
           "更深入的运行可观测性、告警与分析"
@@ -505,8 +537,11 @@
         "label": "已规划",
         "title": "在地平线上",
         "items": [
-          "$FROST——由付费客户赚取，它将网络的经济价值回流给构建和使用它的人",
-          "以收入为支撑、供应量受链上约束，待我们准备就绪时发布——目前尚未上线，且今天在 FrostyFi 上使用任何功能都无需它",
+          "面向基金经理的 FrostyFi 智能体，内置于 FrostyFi Hedge Funds",
+          "基金以持有的股票为抵押借入 USDC",
+          "FrostyFi Hedge Funds 登陆第二条链",
+          "基金操作只需一次签名",
+          "用 FROSTY 半价支付基金费用，并予以销毁",
           "更广阔的智能体市场与生态"
         ]
       }
@@ -516,8 +551,27 @@
     "eyebrow": "$FROSTY · 在 BaseStonk 上线 · Base",
     "headline": "一个代币，连接",
     "headlineAccent": "我们打造的一切",
-    "subhead": "$FROSTY 连接 FrostyFi、FrostyFunds 交易终端和基金研究。固定供应量，一笔小额交易税且分配无人能改，持有者获得 USDC 奖励。无预售，无 VC，无增发。",
-    "status": "合约地址将在上线时公布。使用 FrostyFi 或 FrostyFunds 无需持有任何代币。",
+    "subhead": "$FROSTY 连接 FrostyFi Agents 和 FrostyFi Hedge Funds。固定供应量，一笔小额交易税且分配无人能改，持有者获得 USDC 奖励。无预售，无 VC，无增发。",
+    "status": "合约地址将在上线时公布。使用任一平台都无需持有任何代币。",
+    "usesTitle": "FROSTY 的用途",
+    "uses": [
+      {
+        "tag": "两个平台 · 上线即生效",
+        "title": "回购与销毁",
+        "body": "金库的收入来自基金兑换、收益金库、订阅和 x402。其中一部分用于从资金池买入 FROSTY 并销毁。"
+      },
+      {
+        "tag": "Hedge Funds · 上线后",
+        "title": "用 FROSTY 支付研究费用",
+        "body": "一份报告 0.14 USDC，用 FROSTY 支付则为 0.10 美元。"
+      },
+      {
+        "tag": "Hedge Funds · 计划中",
+        "title": "用 FROSTY 支付基金费用",
+        "body": "基金经理可用 FROSTY 以半价支付协议费用，这些 FROSTY 将被销毁。"
+      }
+    ],
+    "holdersTitle": "每位持有者都享有",
     "pillars": [
       {
         "title": "10 亿供应量，固定",
@@ -530,18 +584,6 @@
       {
         "title": "只增不减的流动性",
         "body": "另外四分之一在每笔征税交易时加入资金池。它让市场更有深度，且无法撤出。"
-      },
-      {
-        "title": "回购与销毁",
-        "body": "金库的收入来自基金兑换、收益金库、订阅和 x402。其中一部分用于从资金池买入 FROSTY 并销毁。"
-      },
-      {
-        "title": "研究折扣",
-        "body": "即将推出：FROSTY 持有者以更低价格使用 FrostyFunds 研究，即针对基金资产的 AI 简报和评级。"
-      },
-      {
-        "title": "用 FROSTY 支付基金费用",
-        "body": "计划中：基金经理可用 FROSTY 以半价支付 FrostyFunds 协议费用，这些 FROSTY 将被销毁。"
       }
     ],
     "callout": {
@@ -552,7 +594,59 @@
     },
     "cta": {
       "tokenomics": "阅读 $FROSTY 页面",
-      "funds": "打开 FrostyFunds"
+      "agents": "打开 FrostyFi Agents",
+      "funds": "打开 FrostyFi Hedge Funds"
     }
+  },
+  "hedgeFunds": {
+    "eyebrow": "FrostyFi Hedge Funds · 已在 Base 上线",
+    "headline": "可以像代币一样持有的",
+    "headlineAccent": "对冲基金",
+    "subhead": "基金交易股票、加密资产、永续合约和现货，并让持仓赚取收益。每只基金都是一个你可以持有的代币，规则写在链上。",
+    "cta": {
+      "invest": "投资基金",
+      "start": "创建你自己的基金"
+    },
+    "imageAlt": "FrostyFi Hedge Funds 界面：股票图表，以及为基金买入该股票的订单",
+    "features": [
+      {
+        "title": "股票",
+        "body": "Base 上的代币化股票，直接在基金内买卖。"
+      },
+      {
+        "title": "加密现货",
+        "body": "BTC、ETH 和 Base 代币，来自各自的资金池。"
+      },
+      {
+        "title": "永续合约",
+        "body": "在 Veranta 上做多或做空加密资产、股票、外汇、黄金和原油。"
+      },
+      {
+        "title": "收益金库",
+        "body": "管理价格区间的金库赚取交易手续费，并每天复投。"
+      },
+      {
+        "title": "自动对冲",
+        "body": "选择回撤幅度和杠杆。价格从高点回落时开空单，回升后平仓。"
+      },
+      {
+        "title": "研究",
+        "body": "任意股票、ETF 或加密交易对的书面报告，每份 0.14 USDC，另有市场日历。"
+      }
+    ],
+    "facts": [
+      {
+        "title": "USDC 进，USDC 出",
+        "body": "投资者以 USDC 申购和赎回。"
+      },
+      {
+        "title": "合约公开",
+        "body": "基金和金库合约已在 GitHub 上公开。"
+      },
+      {
+        "title": "自动化无法提款",
+        "body": "它只能开启和关闭对冲。基金经理可以将其关闭。"
+      }
+    ]
   }
 }

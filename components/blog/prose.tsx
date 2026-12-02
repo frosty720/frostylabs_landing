@@ -15,14 +15,14 @@ export function P({ children }: { children: ReactNode }) {
 
 export function H2({ children }: { children: ReactNode }) {
 	return (
-		<h2 className='font-display text-2xl md:text-3xl font-bold text-[#f2f0ff] mt-14 mb-4 tracking-tight'>
+		<h2 className='font-display text-2xl md:text-3xl font-bold text-[#ffffff] mt-14 mb-4 tracking-tight'>
 			{children}
 		</h2>
 	);
 }
 
 export function Strong({ children }: { children: ReactNode }) {
-	return <strong className='font-semibold text-[#f2f0ff]'>{children}</strong>;
+	return <strong className='font-semibold text-[#ffffff]'>{children}</strong>;
 }
 
 export function Em({ children }: { children: ReactNode }) {
@@ -36,7 +36,7 @@ export function A({ href, children }: { href: string; children: ReactNode }) {
 			href={href}
 			target={external ? '_blank' : undefined}
 			rel={external ? 'noopener noreferrer' : undefined}
-			className='text-[#67e8f9] underline decoration-[#22d3ee]/40 underline-offset-4 hover:decoration-[#22d3ee] transition-colors'
+			className='text-[#3c8aff] underline decoration-[#3c8aff]/40 underline-offset-4 hover:decoration-[#3c8aff] transition-colors'
 		>
 			{children}
 		</a>
@@ -46,31 +46,31 @@ export function A({ href, children }: { href: string; children: ReactNode }) {
 /** Ordered list with brand-colored markers. */
 export function OL({ children }: { children: ReactNode }) {
 	return (
-		<ol className='my-6 space-y-3 text-[17px] leading-7 text-white/75 list-decimal pl-6 marker:font-semibold marker:text-[#22d3ee]'>
+		<ol className='my-6 space-y-3 text-[17px] leading-7 text-white/75 list-decimal pl-6 marker:font-semibold marker:text-[#3c8aff]'>
 			{children}
 		</ol>
 	);
 }
 
-/** Unordered list with gradient-dot bullets. */
+/** Unordered list with dot bullets. */
 export function UL({ children }: { children: ReactNode }) {
 	return <ul className='my-6 space-y-2.5 text-[17px] leading-7 text-white/75'>{children}</ul>;
 }
 
 export function LI({ children }: { children: ReactNode }) {
 	return (
-		<li className="relative pl-6 before:absolute before:left-0 before:top-[11px] before:h-2 before:w-2 before:rounded-full before:bg-gradient-to-r before:from-[#22d3ee] before:to-[#a78bfa] before:content-['']">
+		<li className="relative pl-6 before:absolute before:left-0 before:top-[11px] before:h-2 before:w-2 before:rounded-full before:bg-[#3c8aff] before:content-['']">
 			{children}
 		</li>
 	);
 }
 
-/** Numbered walkthrough step with a gradient badge. */
+/** Numbered walkthrough step with a badge. */
 export function Step({ n, title, children }: { n: number; title: string; children: ReactNode }) {
 	return (
 		<div className='mt-10'>
-			<h3 className='flex items-center gap-3 font-display text-xl font-semibold text-[#f2f0ff]'>
-				<span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-r from-[#22d3ee] to-[#a78bfa] text-sm font-bold text-[#05060b]'>
+			<h3 className='flex items-center gap-3 font-display text-xl font-semibold text-[#ffffff]'>
+				<span className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#0000ff] text-sm font-bold text-white'>
 					{n}
 				</span>
 				{title}
@@ -112,7 +112,7 @@ export function Figure({
 /** Highlighted proof / aside box. */
 export function Callout({ children }: { children: ReactNode }) {
 	return (
-		<div className='my-8 rounded-xl border border-[#22d3ee]/20 bg-[#22d3ee]/[0.04] p-5 text-[16px] leading-7 text-white/80'>
+		<div className='my-8 rounded-xl border border-[#3c8aff]/20 bg-[#3c8aff]/[0.04] p-5 text-[16px] leading-7 text-white/80'>
 			{children}
 		</div>
 	);

@@ -53,7 +53,7 @@ export function WhatYouCanBuild() {
 				whileInView='visible'
 				viewport={{ once: true, margin: '-15%' }}
 			>
-				<motion.span variants={item} className='mono-label block text-[#67e8f9]'>
+				<motion.span variants={item} className='mono-label block text-[#3c8aff]'>
 					{t('eyebrow')}
 				</motion.span>
 				<motion.h2
@@ -62,7 +62,7 @@ export function WhatYouCanBuild() {
 				>
 					{t('headingLead')} <span className='aurora-text'>{t('headingAccent')}</span>
 				</motion.h2>
-				<motion.p variants={item} className='mt-4 max-w-2xl text-[#aab2c5]'>
+				<motion.p variants={item} className='mt-4 max-w-2xl text-[#b1b7c3]'>
 					{t('body')}
 				</motion.p>
 
@@ -80,16 +80,16 @@ export function WhatYouCanBuild() {
 									<span className='h-3 w-3 rounded-full bg-[#ff5f57]' />
 									<span className='h-3 w-3 rounded-full bg-[#febc2e]' />
 									<span className='h-3 w-3 rounded-full bg-[#28c840]' />
-									<span className='mono-label ml-3 truncate text-[#aab2c5] transition-colors group-hover:text-white'>
+									<span className='mono-label ml-3 truncate text-[#b1b7c3] transition-colors group-hover:text-white'>
 										{a.chrome}
 									</span>
 									{a.href && (
-										<span className='mono-label ml-auto shrink-0 text-[#67e8f9] transition-colors group-hover:text-white'>
+										<span className='mono-label ml-auto shrink-0 text-[#3c8aff] transition-colors group-hover:text-white'>
 											↗
 										</span>
 									)}
 								</div>
-								<div className='relative aspect-[16/10] w-full overflow-hidden bg-[#0a0b12]'>
+								<div className='relative aspect-[16/10] w-full overflow-hidden bg-[#0a0b0d]'>
 									{/* eslint-disable-next-line @next/next/no-img-element */}
 									<img
 										src={a.img}
@@ -98,11 +98,11 @@ export function WhatYouCanBuild() {
 									/>
 								</div>
 								<div className='flex flex-1 flex-col p-6'>
-									<span className='mono-label w-fit rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[#67e8f9]'>
+									<span className='mono-label w-fit rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[#3c8aff]'>
 										{t(`items.${index}.tag`)}
 									</span>
 									<h3 className='mt-4 text-lg font-medium text-white'>{name}</h3>
-									<p className='mt-1.5 flex-1 text-sm text-[#aab2c5]'>
+									<p className='mt-1.5 flex-1 text-sm text-[#b1b7c3]'>
 										{t(`items.${index}.body`)}
 									</p>
 								</div>

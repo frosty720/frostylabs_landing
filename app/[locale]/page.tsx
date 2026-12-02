@@ -7,6 +7,7 @@ import { OnchainProof } from '@/components/sections/OnchainProof';
 import { StatsBand } from '@/components/sections/StatsBand';
 import { Capabilities } from '@/components/sections/Capabilities';
 import { Web3Native } from '@/components/sections/Web3Native';
+import { HedgeFunds } from '@/components/sections/HedgeFunds';
 import { FrostyDao } from '@/components/sections/FrostyDao';
 import { Roadmap } from '@/components/sections/Roadmap';
 import { Pricing } from '@/components/Pricing';
@@ -15,7 +16,7 @@ import { Footer } from '@/components/Footer';
 
 export default function Home() {
 	return (
-		<main className='min-h-screen bg-[#05060b] text-[#f2f0ff]'>
+		<main className='min-h-screen bg-[#0a0b0d] text-[#ffffff]'>
 			<Navigation />
 			<ScrubHero />
 			<TrustStrip />
@@ -25,6 +26,7 @@ export default function Home() {
 			<StatsBand />
 			<Capabilities />
 			<Web3Native />
+			<HedgeFunds />
 			<FrostyDao />
 			<Roadmap />
 			<Pricing />

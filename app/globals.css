@@ -42,15 +42,14 @@
 	--radius-lg: var(--radius);
 	--radius-xl: calc(var(--radius) + 4px);
 
-	/* Aurora-B Theme */
-	--color-bg: #05060b;
-	--color-bg-soft: #0b0f17;
-	--color-cyan: #22d3ee;
-	--color-cyan-soft: #67e8f9;
-	--color-violet: #a78bfa;
-	--color-magenta: #f0abfc;
-	--color-ink: #f2f0ff;
-	--color-ink-dim: #aab2c5;
+	/* Base palette (brand.base.org/color), dark: Gray 100 ground, Base blue for buttons,
+	   Cerulean for accent text (pure Base blue is too dark to read on Gray 100). */
+	--color-bg: #0a0b0d;
+	--color-bg-soft: #121317;
+	--color-base-blue: #0000ff;
+	--color-cerulean: #3c8aff;
+	--color-ink: #ffffff;
+	--color-ink-dim: #b1b7c3;
 	--font-display: var(--font-display);
 	--font-mono-accent: var(--font-mono-accent);
 }
@@ -128,12 +127,14 @@
 	* {
 		@apply border-border outline-ring/50;
 	}
-	body { background: #05060b; color: #f2f0ff; font-family: var(--font-display), sans-serif; }
+	body { background: #0a0b0d; color: #ffffff; font-family: var(--font-display), sans-serif; }
 }
 
 @layer utilities {
-	.aurora-text { background: linear-gradient(90deg, #67e8f9, #a78bfa, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
-	.aurora-bg { background: radial-gradient(100% 80% at 80% 10%, rgba(167,139,250,.28), transparent 55%), radial-gradient(90% 70% at 10% 90%, rgba(34,211,238,.25), transparent 55%), #05060b; }
+	/* Base look (founder 2026-12-01): Base's dark gray, flat, no gradients. The two class
+	   names are kept from the earlier gradient look because many components use them. */
+	.aurora-text { color: #3c8aff; }
+	.aurora-bg { background: #0a0b0d; }
 	.grid-overlay { background-image: repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0 1px, transparent 1px 28px); }
 	.mono-label { font-family: var(--font-mono-accent), monospace; letter-spacing: .04em; text-transform: uppercase; font-size: .75rem; }
 

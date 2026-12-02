@@ -45,7 +45,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 	const Body = post.Body;
 
 	return (
-		<main className='min-h-screen bg-[#05060b] text-[#f2f0ff]'>
+		<main className='min-h-screen bg-[#0a0b0d] text-[#ffffff]'>
 			<Navigation />
 
 			<article className='container mx-auto px-6 pt-28 pb-24'>
@@ -63,7 +63,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 							{post.tags.map((tag) => (
 								<span
 									key={tag}
-									className='rounded-full border border-[#22d3ee]/20 bg-[#22d3ee]/[0.06] px-2.5 py-1 text-xs text-[#67e8f9]'
+									className='rounded-full border border-[#3c8aff]/20 bg-[#3c8aff]/[0.06] px-2.5 py-1 text-xs text-[#3c8aff]'
 								>
 									{tag}
 								</span>
@@ -95,7 +95,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 					</div>
 
 					{/* CTA */}
-					<div className='mt-12 rounded-2xl border border-white/10 bg-[#0b0f17] p-8 text-center'>
+					<div className='mt-12 rounded-2xl border border-white/10 bg-[#121317] p-8 text-center'>
 						<h3 className='font-display text-2xl font-bold'>Build an agent that earns</h3>
 						<p className='mx-auto mt-2 max-w-md text-white/60'>
 							Free tier to start. Pro when you&apos;re ready to deploy and earn.
@@ -105,7 +105,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 								href={SITE.appUrl}
 								target='_blank'
 								rel='noopener noreferrer'
-								className='inline-flex items-center rounded-full bg-gradient-to-r from-[#22d3ee] to-[#a78bfa] px-6 py-2.5 text-sm font-semibold text-[#05060b] transition-opacity hover:opacity-90'
+								className='inline-flex items-center rounded-full bg-[#0000ff] px-6 py-2.5 text-sm font-semibold text-white transition-opacity hover:opacity-90'
 							>
 								Launch the app
 							</a>

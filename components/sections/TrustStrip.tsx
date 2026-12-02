@@ -11,7 +11,7 @@ export function TrustStrip() {
 	const track = (
 		<div className='flex shrink-0 items-center gap-12 px-6'>
 			{items.map((label, index) => (
-				<span key={index} className='mono-label text-[#aab2c5]'>{label}</span>
+				<span key={index} className='mono-label text-[#b1b7c3]'>{label}</span>
 			))}
 		</div>
 	);

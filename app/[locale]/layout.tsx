@@ -55,9 +55,9 @@ export async function generateMetadata({
       'x-default': localePath(routing.defaultLocale),
     },
   },
-  title: 'FrostyFi — Build x402 & ERC-8004 AI agents, no-code',
-  description: 'Build, deploy and monetize AI agents — no code. Pay per call with x402, carry a verifiable ERC-8004 on-chain identity, and act across EVM, Solana and Base.',
-  keywords: ['x402', 'x402 payments', 'x402 agents', 'ERC-8004', 'ERC-8004 agents', 'trustless agents', 'on-chain AI agents', 'AI agent identity', 'agent-to-agent payments', 'A2A protocol', 'no-code AI agents', 'AI workflow automation', 'EVM', 'Solana', 'Base'],
+  title: 'FrostyFi — AI agents and onchain hedge funds on Base',
+  description: 'Build no-code AI agents that get paid per call with x402 on FrostyFi Agents, and create or invest in tokenized hedge funds on FrostyFi Hedge Funds. Both live on Base.',
+  keywords: ['x402', 'x402 payments', 'x402 agents', 'ERC-8004', 'ERC-8004 agents', 'trustless agents', 'on-chain AI agents', 'AI agent identity', 'agent-to-agent payments', 'A2A protocol', 'no-code AI agents', 'AI workflow automation', 'EVM', 'Solana', 'Base', 'onchain hedge fund', 'tokenized hedge fund', 'tokenized stocks', 'yield vaults', 'FrostyFi Agents', 'FrostyFi Hedge Funds'],
   authors: [{ name: 'FrostyFi' }],
   creator: 'FrostyFi',
   publisher: 'FrostyFi',
@@ -68,14 +68,14 @@ export async function generateMetadata({
     locale: OG_LOCALES[locale] ?? 'en_US',
     url: `${SITE.domain}${localePath(locale)}`,
     siteName: 'FrostyFi',
-    title: 'FrostyFi — Build x402 & ERC-8004 AI agents, no-code',
-    description: 'Build, deploy and monetize AI agents — no code. Pay per call with x402, carry a verifiable ERC-8004 on-chain identity, and act across EVM, Solana and Base.',
+    title: 'FrostyFi — AI agents and onchain hedge funds on Base',
+    description: 'Build no-code AI agents that get paid per call with x402 on FrostyFi Agents, and create or invest in tokenized hedge funds on FrostyFi Hedge Funds. Both live on Base.',
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'FrostyFi — no-code platform for x402-paid, ERC-8004 AI agents',
+        alt: 'FrostyFi Agents and FrostyFi Hedge Funds: AI agents and onchain hedge funds on Base',
       }
     ],
   },
@@ -85,8 +85,8 @@ export async function generateMetadata({
     card: 'summary_large_image',
     site: '@FrostyLabsAi',
     creator: '@FrostyLabsAi',
-    title: 'FrostyFi — Build x402 & ERC-8004 AI agents, no-code',
-    description: 'Build, deploy and monetize AI agents — no code. Pay per call with x402, carry a verifiable ERC-8004 on-chain identity, and act across EVM, Solana and Base.',
+    title: 'FrostyFi — AI agents and onchain hedge funds on Base',
+    description: 'Build no-code AI agents that get paid per call with x402 on FrostyFi Agents, and create or invest in tokenized hedge funds on FrostyFi Hedge Funds. Both live on Base.',
     images: ['/twitter-image.png'],
   },
 
@@ -119,7 +119,7 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "FrostyFi",
-  "description": "The visual platform for AI agents that act on-chain",
+  "description": "AI agents and onchain hedge funds on Base: FrostyFi Agents and FrostyFi Hedge Funds",
   "url": SITE.domain,
   "logo": `${SITE.domain}/resources/frostylogo.png`,
   "sameAs": [SITE.github, SITE.twitter],
@@ -133,7 +133,7 @@ const organizationSchema = {
 const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "FrostyFi",
+  "name": "FrostyFi Agents",
   "applicationCategory": "DeveloperApplication",
   "offers": {
     "@type": "Offer",
@@ -143,9 +143,9 @@ const softwareSchema = {
     "description": "Free beta access"
   },
   "operatingSystem": "Web",
-  "url": SITE.domain,
+  "url": SITE.appUrl,
   "description": "The visual platform for AI agents that act on-chain. Build workflows, run them anywhere, pay per call with x402.",
-  "screenshot": `${SITE.domain}/screenshots/workflow-builder.png`,
+  "screenshot": `${SITE.domain}/recordings/hero-arb-run.poster.jpg`,
   "featureList": [
     "Visual no-code workflow builder",
     "x402 per-call micropayments",
@@ -154,6 +154,26 @@ const softwareSchema = {
     "Secure key management with thirdweb Vault",
     "ERC-8004 on-chain agent identity",
     "USDC subscriptions on Base"
+  ]
+};
+
+// The second platform on this page (founder 2026-12-01): FrostyFi Hedge Funds at frostyfi.fund.
+const fundsSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "FrostyFi Hedge Funds",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "url": SITE.fundsUrl,
+  "description": "Create or invest in a tokenized hedge fund on Base. Funds trade stocks, crypto and perps, and earn yield on what they hold.",
+  "screenshot": `${SITE.domain}/recordings/hedge-funds-desk.poster.jpg`,
+  "featureList": [
+    "Tokenized hedge funds with rules on chain",
+    "Tokenized stocks and crypto spot",
+    "Perps on Veranta",
+    "Yield vaults that reinvest every day",
+    "Automated trailing hedges",
+    "Research reports on any stock, ETF or crypto pair"
   ]
 };
 
@@ -202,6 +222,11 @@ export default async function RootLayout({
           id="software-schema"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+        />
+        <Script
+          id="funds-schema"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(fundsSchema) }}
         />
       </head>
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}>

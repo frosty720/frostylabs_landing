@@ -24,12 +24,6 @@ export function Pricing() {
 
 	return (
 		<section id='pricing' className='relative py-24 overflow-hidden'>
-			{/* Ambient background blobs */}
-			<div className='pointer-events-none absolute inset-0 -z-10'>
-				<div className='absolute top-0 left-0 h-full w-full bg-gradient-to-b from-transparent via-[#a78bfa]/5 to-transparent' />
-				<div className='absolute top-32 left-1/4 h-96 w-96 rounded-full bg-[#22d3ee]/6 blur-3xl' />
-				<div className='absolute bottom-24 right-1/4 h-80 w-80 rounded-full bg-[#a78bfa]/6 blur-3xl' />
-			</div>
 
 			<div className='container mx-auto px-6'>
 				{/* Section heading */}
@@ -43,7 +37,7 @@ export function Pricing() {
 					<h2 className='mt-4 text-4xl font-bold tracking-tight md:text-5xl'>
 						<span className='aurora-text'>{t('title')}</span>
 					</h2>
-					<p className='mx-auto mt-4 max-w-2xl text-[#aab2c5]'>{t('subtitle')}</p>
+					<p className='mx-auto mt-4 max-w-2xl text-[#b1b7c3]'>{t('subtitle')}</p>
 				</motion.div>
 
 				{/* Tier cards */}
@@ -60,21 +54,21 @@ export function Pricing() {
 						>
 							{/* Popular glow ring */}
 							{tier.popular && (
-								<div className='pointer-events-none absolute -inset-px rounded-2xl bg-gradient-to-br from-[#22d3ee]/40 via-[#a78bfa]/30 to-[#f0abfc]/20 blur-sm' />
+								<div className='pointer-events-none absolute -inset-px rounded-2xl bg-[#0000ff]/40 blur-sm' />
 							)}
 
 							<div
 								className={[
 									'relative flex h-full flex-col rounded-2xl border bg-white/[0.03] p-8 backdrop-blur-md transition-shadow duration-300',
 									tier.popular
-										? 'border-[#67e8f9]/40 shadow-lg shadow-[#22d3ee]/10'
+										? 'border-[#3c8aff]/40 shadow-lg shadow-[#0000ff]/10'
 										: 'border-white/10 hover:border-white/20',
 								].join(' ')}
 							>
 								{/* Most popular pill */}
 								{tier.popular && (
 									<div className='absolute -top-3.5 left-1/2 -translate-x-1/2'>
-										<span className='mono-label rounded-full bg-gradient-to-r from-[#22d3ee] to-[#a78bfa] px-5 py-1 text-white shadow-md'>
+										<span className='mono-label rounded-full bg-[#0000ff] px-5 py-1 text-white shadow-md'>
 											{t(`${tier.key}.badge`)}
 										</span>
 									</div>
@@ -86,13 +80,13 @@ export function Pricing() {
 									<h3
 										className={[
 											'mono-label mt-3 text-base',
-											tier.popular ? 'text-[#67e8f9]' : tier.key === 'enterprise' ? 'text-[#c4b5fd]' : 'text-[#aab2c5]',
+											tier.popular ? 'text-[#3c8aff]' : tier.key === 'enterprise' ? 'text-[#3c8aff]' : 'text-[#b1b7c3]',
 										].join(' ')}
 									>
 										{t(`${tier.key}.name`)}
 									</h3>
 									<div className='mt-2 text-4xl font-bold text-white'>{t(`${tier.key}.price`)}</div>
-									<div className='mt-1 text-sm text-[#aab2c5]'>{t(`${tier.key}.description`)}</div>
+									<div className='mt-1 text-sm text-[#b1b7c3]'>{t(`${tier.key}.description`)}</div>
 								</div>
 
 								{/* Feature list */}
@@ -103,10 +97,10 @@ export function Pricing() {
 												className={[
 													'mt-0.5 h-4 w-4 shrink-0',
 													tier.popular
-														? 'text-[#67e8f9]'
+														? 'text-[#3c8aff]'
 														: tier.key === 'enterprise'
-														? 'text-[#c4b5fd]'
-														: 'text-[#aab2c5]',
+														? 'text-[#3c8aff]'
+														: 'text-[#b1b7c3]',
 												].join(' ')}
 											/>
 											{t(`${tier.key}.features.${i}`)}
@@ -120,7 +114,7 @@ export function Pricing() {
 										className={[
 											'w-full rounded-xl py-5 font-semibold transition-all duration-300',
 											tier.popular
-												? 'bg-gradient-to-r from-[#22d3ee] to-[#a78bfa] text-white shadow-md shadow-[#22d3ee]/20 hover:opacity-90 border-0'
+												? 'bg-[#0000ff] text-white shadow-md shadow-[#0000ff]/20 hover:opacity-90 border-0'
 												: 'border border-white/10 bg-white/5 text-white hover:bg-white/10',
 										].join(' ')}
 									>

@@ -21,10 +21,10 @@ export function Mission() {
 						<h2 className="mb-8 text-4xl font-semibold tracking-tight md:text-5xl">
 							<span className="aurora-text">{t("title")}</span>
 						</h2>
-						<p className="mb-6 text-lg leading-relaxed text-[#aab2c5]">
+						<p className="mb-6 text-lg leading-relaxed text-[#b1b7c3]">
 							{t("paragraph1")}
 						</p>
-						<p className="mb-8 text-lg leading-relaxed text-[#aab2c5]">
+						<p className="mb-8 text-lg leading-relaxed text-[#b1b7c3]">
 							{t("paragraph2")}
 						</p>
 
@@ -40,7 +40,7 @@ export function Mission() {
 									className="group frosted-glass flex items-center gap-4 rounded-xl border border-white/10 p-4 transition-colors duration-300 hover:border-white/20"
 								>
 									<div className="text-2xl transition-transform group-hover:scale-110">{item.icon}</div>
-									<span className="text-[#aab2c5] transition-colors group-hover:text-white">{t(`goals.${index}`)}</span>
+									<span className="text-[#b1b7c3] transition-colors group-hover:text-white">{t(`goals.${index}`)}</span>
 								</motion.div>
 							))}
 						</div>
@@ -53,14 +53,14 @@ export function Mission() {
 						transition={{ duration: 0.6 }}
 						className="frosted-glass rounded-2xl border border-white/10 p-8"
 					>
-						<h3 className="mb-6 text-center text-2xl font-semibold text-[#67e8f9]">{t("vision.title")}</h3>
+						<h3 className="mb-6 text-center text-2xl font-semibold text-[#3c8aff]">{t("vision.title")}</h3>
 						<motion.div
 							whileHover={{ scale: 1.03 }}
 							className="mb-6 flex h-48 w-full items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] transition-transform duration-300"
 						>
 							<span className="text-6xl">🚀</span>
 						</motion.div>
-						<p className="text-center leading-relaxed text-[#aab2c5]">
+						<p className="text-center leading-relaxed text-[#b1b7c3]">
 							{t("vision.description")}
 						</p>
 					</motion.div>

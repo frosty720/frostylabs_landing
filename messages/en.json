@@ -10,22 +10,51 @@
     "features": "Features",
     "pricing": "Pricing",
     "about": "About",
-    "product": "Product",
-    "capabilities": "Capabilities",
     "roadmap": "Roadmap",
     "docs": "Docs",
-    "launchApp": "FrostyFi App",
     "github": "GitHub",
     "twitter": "Twitter",
-    "blog": "Blog"
+    "blog": "Blog",
+    "agents": "FrostyFi Agents",
+    "hedgeFunds": "Hedge Funds",
+    "frosty": "$FROSTY",
+    "ctaAgents": "Agents",
+    "ctaFunds": "Hedge Funds"
   },
   "hero": {
-    "headline": "Build AI agents that <accent>get paid</accent>, on-chain",
-    "badge": "Live on Base",
-    "title": "Build autonomous on-chain agents",
-    "description": "The visual platform for AI agents that act on-chain. Describe it, build it visually, deploy it — workflows that pay per call with x402.",
-    "launchApp": "FrostyFi App",
-    "watchDemo": "Watch demo"
+    "badge": "Two platforms · Live on Base",
+    "headline": "AI agents and hedge funds, <accent>on-chain</accent>",
+    "description": "FrostyLabs builds FrostyFi Agents, where you build AI agents that get paid, and FrostyFi Hedge Funds, where you create or invest in a tokenized hedge fund. One token, $FROSTY, connects them.",
+    "platforms": {
+      "agents": {
+        "label": "FrostyFi Agents · app.frostylabs.ai",
+        "title": "Build AI agents that get paid",
+        "body": "Describe an agent, build it on a visual canvas and deploy it. Its workflows are paid per call with x402.",
+        "points": [
+          "Visual workflow builder, with workflows drafted by AI",
+          "Swaps, perps and tokenized stocks on one canvas",
+          "On-chain identity and signing that stays in your custody"
+        ],
+        "cta": "Open FrostyFi Agents",
+        "videoLabel": "A FrostyFi agent running live on the visual canvas"
+      },
+      "funds": {
+        "label": "FrostyFi Hedge Funds · frostyfi.fund",
+        "title": "Create or invest in an onchain hedge fund",
+        "body": "Funds trade stocks, crypto and perps, and earn yield on what they hold. Every fund is a token you can hold.",
+        "points": [
+          "Each fund's rules are on chain, and you deposit and withdraw in USDC",
+          "Yield vaults that reinvest every day, with automated hedges",
+          "Research reports on any stock, ETF or crypto pair"
+        ],
+        "cta": "Open FrostyFi Hedge Funds",
+        "videoLabel": "The fund desk in FrostyFi Hedge Funds: a price chart, the fund's positions and a ticket to buy a stock"
+      }
+    },
+    "tokenStrip": {
+      "text": "<strong>$FROSTY</strong>, launching on BaseStonk, ties both together: buybacks from each platform's revenue, USDC rewards for holders, and payment for research.",
+      "link": "See the token"
+    }
   },
   "stats": {
     "aiModels": "AI Models",
@@ -476,14 +505,15 @@
   },
   "roadmapSection": {
     "eyebrow": "Roadmap",
-    "heading": "Where FrostyFi is",
+    "heading": "Where FrostyLabs is",
     "headingHighlight": "headed",
-    "description": "A lot already ships today. Here's what's live, what we're building next, and the longer bets — including our own model and token.",
+    "description": "A lot already ships today. Here's what's live, what we're building next, and the longer bets.",
     "phases": [
       {
         "label": "Shipped",
         "title": "Live today",
         "items": [
+          "FrostyFi Hedge Funds: tokenized funds, yield vaults, automated hedges and research",
           "Visual workflow builder + AI workflow generation",
           "EVM DEX nodes — Uniswap, SushiSwap & PancakeSwap (swaps + liquidity, multichain)",
           "Hyperliquid — perps, spot & HIP-3 24/7 tokenized stocks, FX and gold",
@@ -496,6 +526,8 @@
         "label": "Next",
         "title": "In the works",
         "items": [
+          "$FROSTY launches on BaseStonk, paired with USDC. Nothing on either platform requires it",
+          "Pay for research in FROSTY",
           "A workflow-expert model — fine-tuned to draft and debug agents from a plain-language description",
           "More integrations and on-chain actions, shipped on a steady cadence",
           "Deeper run observability, alerting and analytics"
@@ -505,8 +537,11 @@
         "label": "Planned",
         "title": "On the horizon",
         "items": [
-          "$FROST — earned by paying customers, it routes the network's economics back to the people who build and use it",
-          "Revenue-backed with supply bounded on-chain, launching when we're ready — not live, and nothing on FrostyFi requires it today",
+          "FrostyFi agents for fund managers, inside FrostyFi Hedge Funds",
+          "Funds borrow USDC against the stocks they hold",
+          "FrostyFi Hedge Funds on a second chain",
+          "Fund actions in one signature",
+          "Fund fees paid in FROSTY at half price, and burned",
           "A broader agent marketplace and ecosystem"
         ]
       }
@@ -516,8 +551,27 @@
     "eyebrow": "$FROSTY · Launching on BaseStonk · Base",
     "headline": "One token for",
     "headlineAccent": "everything we build",
-    "subhead": "$FROSTY ties together FrostyFi, the FrostyFunds terminal and fund research. A fixed supply, a small trading tax with a split nobody can change, and USDC rewards for holders. No presale, no VC, no minting.",
-    "status": "Contract address coming at launch. Nothing is required to use FrostyFi or FrostyFunds.",
+    "subhead": "$FROSTY ties together FrostyFi Agents and FrostyFi Hedge Funds. A fixed supply, a small trading tax with a split nobody can change, and USDC rewards for holders. No presale, no VC, no minting.",
+    "status": "Contract address coming at launch. Nothing is required to use either platform.",
+    "usesTitle": "Where FROSTY is used",
+    "uses": [
+      {
+        "tag": "Both platforms · from launch",
+        "title": "Buybacks and burns",
+        "body": "The treasury earns from fund swaps, yield vaults, subscriptions and x402. Part of it buys FROSTY from the pool and burns it."
+      },
+      {
+        "tag": "Hedge Funds · after launch",
+        "title": "Pay for research in FROSTY",
+        "body": "A report costs 0.14 USDC, or $0.10 when you pay in FROSTY."
+      },
+      {
+        "tag": "Hedge Funds · planned",
+        "title": "Fund fees in FROSTY",
+        "body": "Fund managers pay the protocol fee in FROSTY at half price, and that FROSTY is burned."
+      }
+    ],
+    "holdersTitle": "For every holder",
     "pillars": [
       {
         "title": "1B supply, fixed",
@@ -530,18 +584,6 @@
       {
         "title": "Liquidity that only grows",
         "body": "Another quarter is added to the pool on every taxed trade. It deepens the market and can't be withdrawn."
-      },
-      {
-        "title": "Buybacks and burns",
-        "body": "The treasury earns from fund swaps, yield vaults, subscriptions and x402. Part of it buys FROSTY from the pool and burns it."
-      },
-      {
-        "title": "Research discount",
-        "body": "Coming soon: FROSTY holders pay less for FrostyFunds research, the AI briefs and ratings on a fund's assets."
-      },
-      {
-        "title": "Fund fees in FROSTY",
-        "body": "Planned: fund managers pay the FrostyFunds protocol fee in FROSTY at half price, and that FROSTY is burned."
       }
     ],
     "callout": {
@@ -552,7 +594,59 @@
     },
     "cta": {
       "tokenomics": "Read the $FROSTY page",
-      "funds": "Open FrostyFunds"
+      "agents": "Open FrostyFi Agents",
+      "funds": "Open FrostyFi Hedge Funds"
     }
+  },
+  "hedgeFunds": {
+    "eyebrow": "FrostyFi Hedge Funds · Live on Base",
+    "headline": "A hedge fund you can hold",
+    "headlineAccent": "as a token",
+    "subhead": "Funds trade stocks, crypto, perps and spot, and earn yield on what they hold. Every fund is a token you can hold, with its rules on chain.",
+    "cta": {
+      "invest": "Invest in a fund",
+      "start": "Start your own fund"
+    },
+    "imageAlt": "FrostyFi Hedge Funds showing a stock chart and a ticket to buy the stock for a fund",
+    "features": [
+      {
+        "title": "Stocks",
+        "body": "Tokenized stocks on Base, bought and sold from inside the fund."
+      },
+      {
+        "title": "Crypto spot",
+        "body": "BTC, ETH and Base tokens, from their own pools."
+      },
+      {
+        "title": "Perps",
+        "body": "Long or short crypto, stocks, FX, gold and oil on Veranta."
+      },
+      {
+        "title": "Yield vaults",
+        "body": "Managed-range vaults that earn trading fees and reinvest them every day."
+      },
+      {
+        "title": "Automated hedges",
+        "body": "Pick a trail and a leverage. A short opens when the price falls from its high and closes when it recovers."
+      },
+      {
+        "title": "Research",
+        "body": "A written report on any stock, ETF or crypto pair for 0.14 USDC, plus a market calendar."
+      }
+    ],
+    "facts": [
+      {
+        "title": "USDC in, USDC out",
+        "body": "Investors deposit and withdraw in USDC."
+      },
+      {
+        "title": "Open contracts",
+        "body": "The fund and vault contracts are public on GitHub."
+      },
+      {
+        "title": "Automation cannot withdraw",
+        "body": "It can open and close hedges. The manager can switch it off."
+      }
+    ]
   }
 }

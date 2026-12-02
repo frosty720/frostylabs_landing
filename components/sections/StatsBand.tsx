@@ -75,7 +75,7 @@ export function StatsBand() {
 	return (
 		<section
 			aria-label={t('ariaLabel')}
-			className='w-full border-y border-white/5 bg-[#070a10] py-16'
+			className='w-full border-y border-white/5 bg-[#121317] py-16'
 		>
 			<div className='mx-auto grid max-w-5xl grid-cols-2 gap-y-12 px-6 md:grid-cols-4'>
 				{STATS.map((s, index) => (
@@ -83,7 +83,7 @@ export function StatsBand() {
 						<p className='aurora-text text-5xl font-bold tracking-tight md:text-6xl'>
 							<StatNumber value={s.value} decimals={s.decimals} suffix={s.suffix} />
 						</p>
-						<p className='mono-label mt-3 text-[#aab2c5]'>{t(`items.${index}.label`)}</p>
+						<p className='mono-label mt-3 text-[#b1b7c3]'>{t(`items.${index}.label`)}</p>
 					</div>
 				))}
 			</div>

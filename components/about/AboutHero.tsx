@@ -29,7 +29,7 @@ export function AboutHero() {
 						transition={{ duration: 0.5, delay: 0.2 }}
 						className="mb-6 inline-block"
 					>
-						<span className="mono-label inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[#67e8f9]">
+						<span className="mono-label inline-flex items-center rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[#3c8aff]">
 							{t("badge")}
 						</span>
 					</motion.div>
@@ -49,7 +49,7 @@ export function AboutHero() {
 						initial={{ opacity: 0, y: 20 }}
 						animate={{ opacity: 1, y: 0 }}
 						transition={{ duration: 0.6, delay: 0.4 }}
-						className="mx-auto mb-12 max-w-3xl text-lg text-[#aab2c5] md:text-xl"
+						className="mx-auto mb-12 max-w-3xl text-lg text-[#b1b7c3] md:text-xl"
 					>
 						{t("description")}
 					</motion.p>
@@ -71,7 +71,7 @@ export function AboutHero() {
 								<div className="mb-1 text-3xl font-semibold">
 									<span className="aurora-text">{stat.value}</span>
 								</div>
-								<div className="text-sm text-[#aab2c5]">{t(`stats.${stat.labelKey}`)}</div>
+								<div className="text-sm text-[#b1b7c3]">{t(`stats.${stat.labelKey}`)}</div>
 							</motion.div>
 						))}
 					</motion.div>

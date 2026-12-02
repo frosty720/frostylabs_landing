@@ -10,22 +10,51 @@
     "features": "Fonctionnalités",
     "pricing": "Tarifs",
     "about": "À propos",
-    "product": "Produit",
-    "capabilities": "Capacités",
     "roadmap": "Feuille de route",
     "docs": "Docs",
-    "launchApp": "FrostyFi App",
     "github": "GitHub",
     "twitter": "Twitter",
-    "blog": "Blog"
+    "blog": "Blog",
+    "agents": "FrostyFi Agents",
+    "hedgeFunds": "Hedge Funds",
+    "frosty": "$FROSTY",
+    "ctaAgents": "Agents",
+    "ctaFunds": "Hedge Funds"
   },
   "hero": {
-    "headline": "Créez des agents IA qui <accent>se font payer</accent>, on-chain",
-    "badge": "En production sur Base",
-    "title": "Créez des agents on-chain autonomes",
-    "description": "La plateforme visuelle pour les agents IA qui agissent on-chain. Décrivez-le, créez-le visuellement, déployez-le — des workflows qui paient à l'appel avec x402.",
-    "launchApp": "FrostyFi App",
-    "watchDemo": "Voir la démo"
+    "badge": "Deux plateformes · En production sur Base",
+    "headline": "Agents IA et hedge funds, <accent>on-chain</accent>",
+    "description": "FrostyLabs développe FrostyFi Agents, où vous créez des agents IA qui se font payer, et FrostyFi Hedge Funds, où vous créez un hedge fund tokenisé ou y investissez. Un seul token, $FROSTY, les relie.",
+    "platforms": {
+      "agents": {
+        "label": "FrostyFi Agents · app.frostylabs.ai",
+        "title": "Créez des agents IA qui se font payer",
+        "body": "Décrivez un agent, créez-le sur un canevas visuel et déployez-le. Ses workflows sont payés à l'appel avec x402.",
+        "points": [
+          "Constructeur de workflows visuel, avec des workflows rédigés par l'IA",
+          "Swaps, perps et actions tokenisées sur un seul canevas",
+          "Identité on-chain et signature qui restent sous votre contrôle"
+        ],
+        "cta": "Ouvrir FrostyFi Agents",
+        "videoLabel": "Un agent FrostyFi en cours d'exécution sur le canevas visuel"
+      },
+      "funds": {
+        "label": "FrostyFi Hedge Funds · frostyfi.fund",
+        "title": "Créez un hedge fund on-chain ou investissez-y",
+        "body": "Les fonds négocient actions, crypto et perps, et génèrent du rendement sur ce qu'ils détiennent. Chaque fonds est un token que vous pouvez détenir.",
+        "points": [
+          "Les règles de chaque fonds sont on-chain, et vous déposez et retirez en USDC",
+          "Des coffres de rendement qui réinvestissent chaque jour, avec des couvertures automatiques",
+          "Des rapports de recherche sur n'importe quelle action, ETF ou paire crypto"
+        ],
+        "cta": "Ouvrir FrostyFi Hedge Funds",
+        "videoLabel": "Le desk d'un fonds dans FrostyFi Hedge Funds : un graphique de prix, les positions du fonds et un ticket pour acheter une action"
+      }
+    },
+    "tokenStrip": {
+      "text": "<strong>$FROSTY</strong>, lancé sur BaseStonk, relie les deux : des rachats financés par les revenus de chaque plateforme, des récompenses en USDC pour les détenteurs et le paiement de la recherche.",
+      "link": "Voir le token"
+    }
   },
   "stats": {
     "aiModels": "Modèles IA",
@@ -476,14 +505,15 @@
   },
   "roadmapSection": {
     "eyebrow": "Feuille de route",
-    "heading": "Où FrostyFi",
+    "heading": "Où FrostyLabs",
     "headingHighlight": "se dirige",
-    "description": "Beaucoup de choses sont déjà disponibles aujourd'hui. Voici ce qui est en ligne, ce que nous construisons ensuite, et les paris à plus long terme — y compris notre propre modèle et notre token.",
+    "description": "Beaucoup de choses sont déjà disponibles aujourd'hui. Voici ce qui est en ligne, ce que nous construisons ensuite, et les paris à plus long terme.",
     "phases": [
       {
         "label": "Livré",
         "title": "Disponible aujourd'hui",
         "items": [
+          "FrostyFi Hedge Funds : fonds tokenisés, coffres de rendement, couvertures automatiques et recherche",
           "Constructeur de workflows visuel + génération de workflows par IA",
           "Nœuds DEX EVM — Uniswap, SushiSwap et PancakeSwap (swaps + liquidité, multichaîne)",
           "Hyperliquid — perps, spot et actions tokenisées HIP-3 24/7, FX et or",
@@ -496,6 +526,8 @@
         "label": "Prochainement",
         "title": "En préparation",
         "items": [
+          "$FROSTY est lancé sur BaseStonk, en paire avec l'USDC. Rien sur l'une ou l'autre plateforme ne l'exige",
+          "Payez la recherche en FROSTY",
           "Un modèle expert en workflows — affiné pour élaborer et déboguer des agents à partir d'une description en langage clair",
           "Plus d'intégrations et d'actions on-chain, livrées à un rythme régulier",
           "Une observabilité, des alertes et une analytique des exécutions plus poussées"
@@ -505,8 +537,11 @@
         "label": "Prévu",
         "title": "À l'horizon",
         "items": [
-          "$FROST — gagné par les clients payants, il redistribue l'économie du réseau aux personnes qui le construisent et l'utilisent",
-          "Adossé aux revenus, avec une offre bornée on-chain, lancé quand nous serons prêts — pas encore actif, et rien sur FrostyFi ne l'exige aujourd'hui",
+          "Des agents FrostyFi pour les gérants de fonds, dans FrostyFi Hedge Funds",
+          "Les fonds empruntent des USDC en garantie des actions qu'ils détiennent",
+          "FrostyFi Hedge Funds sur une deuxième chaîne",
+          "Les actions d'un fonds en une seule signature",
+          "Des frais de fonds payés en FROSTY à moitié prix, puis brûlés",
           "Une marketplace et un écosystème d'agents plus larges"
         ]
       }
@@ -516,8 +551,27 @@
     "eyebrow": "$FROSTY · Lancement sur BaseStonk · Base",
     "headline": "Un seul token pour",
     "headlineAccent": "tout ce que nous construisons",
-    "subhead": "$FROSTY relie FrostyFi, le terminal FrostyFunds et la recherche sur les fonds. Une offre fixe, une petite taxe de trading dont personne ne peut changer la répartition, et des récompenses en USDC pour les détenteurs. Pas de prévente, pas de VC, pas de mint.",
-    "status": "Adresse du contrat publiée au lancement. Rien n'est requis pour utiliser FrostyFi ou FrostyFunds.",
+    "subhead": "$FROSTY relie FrostyFi Agents et FrostyFi Hedge Funds. Une offre fixe, une petite taxe de trading dont personne ne peut changer la répartition, et des récompenses en USDC pour les détenteurs. Pas de prévente, pas de VC, pas de mint.",
+    "status": "Adresse du contrat publiée au lancement. Rien n'est requis pour utiliser l'une ou l'autre plateforme.",
+    "usesTitle": "Où FROSTY est utilisé",
+    "uses": [
+      {
+        "tag": "Les deux plateformes · dès le lancement",
+        "title": "Rachats et burns",
+        "body": "La trésorerie gagne sur les swaps des fonds, les coffres de rendement, les abonnements et x402. Une partie achète du FROSTY dans le pool et le brûle."
+      },
+      {
+        "tag": "Hedge Funds · après le lancement",
+        "title": "Payez la recherche en FROSTY",
+        "body": "Un rapport coûte 0,14 USDC, ou 0,10 $ si vous payez en FROSTY."
+      },
+      {
+        "tag": "Hedge Funds · prévu",
+        "title": "Frais de fonds en FROSTY",
+        "body": "Les gérants paient les frais de protocole en FROSTY à moitié prix, et ce FROSTY est brûlé."
+      }
+    ],
+    "holdersTitle": "Pour chaque détenteur",
     "pillars": [
       {
         "title": "1 milliard, offre fixe",
@@ -530,18 +584,6 @@
       {
         "title": "Une liquidité qui ne fait que croître",
         "body": "Un autre quart est ajouté au pool à chaque transaction taxée. Il approfondit le marché et ne peut pas être retiré."
-      },
-      {
-        "title": "Rachats et burns",
-        "body": "La trésorerie gagne sur les swaps des fonds, les coffres de rendement, les abonnements et x402. Une partie achète du FROSTY dans le pool et le brûle."
-      },
-      {
-        "title": "Réduction sur la recherche",
-        "body": "Bientôt : les détenteurs de FROSTY paient moins cher la recherche FrostyFunds, les analyses et notes IA sur les actifs d'un fonds."
-      },
-      {
-        "title": "Frais de fonds en FROSTY",
-        "body": "Prévu : les gérants paient les frais de protocole FrostyFunds en FROSTY à moitié prix, et ce FROSTY est brûlé."
       }
     ],
     "callout": {
@@ -552,7 +594,59 @@
     },
     "cta": {
       "tokenomics": "Lire la page $FROSTY",
-      "funds": "Ouvrir FrostyFunds"
+      "agents": "Ouvrir FrostyFi Agents",
+      "funds": "Ouvrir FrostyFi Hedge Funds"
     }
+  },
+  "hedgeFunds": {
+    "eyebrow": "FrostyFi Hedge Funds · En production sur Base",
+    "headline": "Un hedge fund que vous pouvez détenir",
+    "headlineAccent": "sous forme de token",
+    "subhead": "Les fonds négocient actions, crypto, perps et spot, et génèrent du rendement sur ce qu'ils détiennent. Chaque fonds est un token que vous pouvez détenir, avec ses règles on-chain.",
+    "cta": {
+      "invest": "Investir dans un fonds",
+      "start": "Créer votre propre fonds"
+    },
+    "imageAlt": "FrostyFi Hedge Funds affichant le graphique d'une action et un ticket pour l'acheter pour un fonds",
+    "features": [
+      {
+        "title": "Actions",
+        "body": "Des actions tokenisées sur Base, achetées et vendues depuis le fonds."
+      },
+      {
+        "title": "Crypto spot",
+        "body": "BTC, ETH et tokens Base, depuis leurs propres pools."
+      },
+      {
+        "title": "Perps",
+        "body": "Long ou short sur crypto, actions, FX, or et pétrole sur Veranta."
+      },
+      {
+        "title": "Coffres de rendement",
+        "body": "Des coffres à fourchette gérée qui gagnent des frais de trading et les réinvestissent chaque jour."
+      },
+      {
+        "title": "Couvertures automatiques",
+        "body": "Choisissez un écart suiveur et un levier. Un short s'ouvre quand le prix baisse depuis son plus haut et se ferme quand il remonte."
+      },
+      {
+        "title": "Recherche",
+        "body": "Un rapport écrit sur n'importe quelle action, ETF ou paire crypto pour 0,14 USDC, plus un calendrier de marché."
+      }
+    ],
+    "facts": [
+      {
+        "title": "USDC à l'entrée, USDC à la sortie",
+        "body": "Les investisseurs déposent et retirent en USDC."
+      },
+      {
+        "title": "Contrats ouverts",
+        "body": "Les contrats des fonds et des coffres sont publics sur GitHub."
+      },
+      {
+        "title": "L'automatisation ne peut pas retirer",
+        "body": "Elle peut ouvrir et fermer des couvertures. Le gérant peut la désactiver."
+      }
+    ]
   }
 }

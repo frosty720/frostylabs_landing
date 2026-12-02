@@ -6,10 +6,7 @@ import { SITE } from '@/lib/site';
 
 export function Footer() {
 	return (
-		<footer className='relative py-14 border-t border-white/5 overflow-hidden' style={{ background: '#05060b' }}>
-			{/* Faint aurora tint */}
-			<div className='absolute inset-0 pointer-events-none' style={{ background: 'radial-gradient(80% 60% at 50% 100%, rgba(167,139,250,.06), transparent 70%)' }} />
-
+		<footer className='relative py-14 border-t border-white/5 overflow-hidden' style={{ background: '#0a0b0d' }}>
 			<div className='container mx-auto px-6 relative z-10'>
 				{/* Top row: logo + links */}
 				<div className='flex flex-col md:flex-row items-center justify-between gap-8 mb-10'>
@@ -26,7 +23,7 @@ export function Footer() {
 					</div>
 
 					{/* Nav links */}
-					<nav className='flex items-center gap-6' aria-label='Footer navigation'>
+					<nav className='flex flex-wrap items-center justify-center gap-6' aria-label='Footer navigation'>
 						<a
 							href={SITE.docs}
 							target='_blank'
@@ -41,7 +38,23 @@ export function Footer() {
 							rel='noopener noreferrer'
 							className='mono-label text-slate-500 hover:text-slate-300 transition-colors duration-150'
 						>
-							App
+							Agents
+						</a>
+						<a
+							href={SITE.fundsUrl}
+							target='_blank'
+							rel='noopener noreferrer'
+							className='mono-label text-slate-500 hover:text-slate-300 transition-colors duration-150'
+						>
+							Hedge Funds
+						</a>
+						<a
+							href={SITE.tokenDocs}
+							target='_blank'
+							rel='noopener noreferrer'
+							className='mono-label text-slate-500 hover:text-slate-300 transition-colors duration-150'
+						>
+							$FROSTY
 						</a>
 						<a
 							href={SITE.github}

@@ -40,7 +40,7 @@ export function HowItWorks() {
 	const t = useTranslations('howItWorks');
 	return (
 		<section id='how' className='mx-auto max-w-6xl px-6 py-28'>
-			<span className='mono-label text-[#67e8f9]'>{t('eyebrow')}</span>
+			<span className='mono-label text-[#3c8aff]'>{t('eyebrow')}</span>
 			<h2 className='mt-3 text-4xl font-semibold tracking-tight md:text-5xl'>
 				{t('headingPrefix')}{' '}
 				<span className='aurora-text'>{t('headingHighlight')}</span>
@@ -57,11 +57,11 @@ export function HowItWorks() {
 								transition={{ duration: 0.7, ease: 'easeOut' }}
 								className={reversed ? 'md:order-2' : ''}
 							>
-								<span className='mono-label text-[#a78bfa]'>{s.n}</span>
+								<span className='mono-label text-[#3c8aff]'>{s.n}</span>
 								<h3 className='mt-2 text-2xl font-semibold'>
 									{t(`steps.${idx}.title`)}
 								</h3>
-								<p className='mt-3 max-w-md text-[#aab2c5]'>
+								<p className='mt-3 max-w-md text-[#b1b7c3]'>
 									{t(`steps.${idx}.body`)}
 								</p>
 							</motion.div>

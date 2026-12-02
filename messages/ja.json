@@ -10,22 +10,51 @@
     "features": "機能",
     "pricing": "料金",
     "about": "会社概要",
-    "product": "プロダクト",
-    "capabilities": "できること",
     "roadmap": "ロードマップ",
     "docs": "ドキュメント",
-    "launchApp": "FrostyFi App",
     "github": "GitHub",
     "twitter": "Twitter",
-    "blog": "ブログ"
+    "blog": "ブログ",
+    "agents": "FrostyFi Agents",
+    "hedgeFunds": "Hedge Funds",
+    "frosty": "$FROSTY",
+    "ctaAgents": "Agents",
+    "ctaFunds": "Hedge Funds"
   },
   "hero": {
-    "headline": "オンチェーンで<accent>報酬を得る</accent>AIエージェントを構築",
-    "badge": "Baseで稼働中",
-    "title": "自律型オンチェーンエージェントを構築",
-    "description": "オンチェーンで動作するAIエージェントのためのビジュアルプラットフォーム。伝えて、ビジュアルで組み立て、デプロイする——x402で呼び出しごとに支払うワークフロー。",
-    "launchApp": "FrostyFi App",
-    "watchDemo": "デモを見る"
+    "badge": "2つのプラットフォーム · Baseで稼働中",
+    "headline": "AIエージェントとヘッジファンドを、<accent>オンチェーン</accent>で",
+    "description": "FrostyLabs は、報酬を得るAIエージェントを構築できる FrostyFi Agents と、トークン化されたヘッジファンドを作成・投資できる FrostyFi Hedge Funds を開発しています。ひとつのトークン $FROSTY が両者をつなぎます。",
+    "platforms": {
+      "agents": {
+        "label": "FrostyFi Agents · app.frostylabs.ai",
+        "title": "報酬を得るAIエージェントを構築",
+        "body": "エージェントを言葉で伝え、ビジュアルキャンバスで組み立て、デプロイします。ワークフローは x402 で呼び出しごとに支払われます。",
+        "points": [
+          "ビジュアルワークフロービルダー。AIがワークフローを下書きします",
+          "スワップ、パーペチュアル、トークン化株式をひとつのキャンバスで",
+          "オンチェーンアイデンティティと、自分で管理する署名"
+        ],
+        "cta": "FrostyFi Agents を開く",
+        "videoLabel": "ビジュアルキャンバス上で稼働中の FrostyFi エージェント"
+      },
+      "funds": {
+        "label": "FrostyFi Hedge Funds · frostyfi.fund",
+        "title": "オンチェーンのヘッジファンドを作成、または投資",
+        "body": "ファンドは株式、暗号資産、パーペチュアルを取引し、保有資産で利回りを得ます。各ファンドは保有できるトークンです。",
+        "points": [
+          "各ファンドのルールはオンチェーン。入出金は USDC で",
+          "毎日再投資する利回りボールトと、自動ヘッジ",
+          "あらゆる株式、ETF、暗号資産ペアのリサーチレポート"
+        ],
+        "cta": "FrostyFi Hedge Funds を開く",
+        "videoLabel": "FrostyFi Hedge Funds のファンドデスク：価格チャート、ファンドのポジション、株式の購入チケット"
+      }
+    },
+    "tokenStrip": {
+      "text": "BaseStonk でローンチする <strong>$FROSTY</strong> が両者をつなぎます：各プラットフォームの収益による買い戻し、ホルダーへの USDC 報酬、リサーチの支払い。",
+      "link": "トークンを見る"
+    }
   },
   "stats": {
     "aiModels": "AIモデル",
@@ -476,14 +505,15 @@
   },
   "roadmapSection": {
     "eyebrow": "ロードマップ",
-    "heading": "FrostyFiが",
+    "heading": "FrostyLabsが",
     "headingHighlight": "向かう先",
-    "description": "すでに多くが今日出荷されています。ここでは、稼働中のもの、次に構築しているもの、そして私たち独自のモデルとトークンを含む長期的な賭けを紹介します。",
+    "description": "すでに多くが今日出荷されています。ここでは、稼働中のもの、次に構築しているもの、そして長期的な賭けを紹介します。",
     "phases": [
       {
         "label": "出荷済み",
         "title": "今日稼働中",
         "items": [
+          "FrostyFi Hedge Funds：トークン化ファンド、利回りボールト、自動ヘッジ、リサーチ",
           "ビジュアルワークフロービルダー + AIワークフロー生成",
           "EVM DEXノード — Uniswap、SushiSwap、PancakeSwap（スワップ + 流動性、マルチチェーン）",
           "Hyperliquid — パーペチュアル、スポット、HIP-3の24時間365日トークン化株式、FX、金",
@@ -496,6 +526,8 @@
         "label": "次",
         "title": "開発中",
         "items": [
+          "$FROSTY を BaseStonk で USDC ペアとしてローンチ。どちらのプラットフォームでも必須ではありません",
+          "リサーチを FROSTY で支払う",
           "ワークフロー専門モデル — 平易な言葉の説明からエージェントを下書き・デバッグするようファインチューニング",
           "より多くの統合とオンチェーンアクションを、安定したペースで出荷",
           "より深い実行の可観測性、アラート、分析"
@@ -505,8 +537,11 @@
         "label": "予定",
         "title": "見据える先",
         "items": [
-          "$FROST — 支払う顧客が獲得し、ネットワークの経済性を、それを構築・利用する人々へと還元する",
-          "収益に裏付けられ、供給はオンチェーンで制限され、準備ができたときにローンチ——現在は稼働しておらず、今FrostyFiで必要なものは何もありません",
+          "ファンドマネージャー向けの FrostyFi エージェントを FrostyFi Hedge Funds 内で",
+          "ファンドが保有株式を担保に USDC を借り入れ",
+          "FrostyFi Hedge Funds を 2 つ目のチェーンへ",
+          "ファンドの操作を 1 回の署名で",
+          "ファンド手数料を FROSTY で半額で支払い、バーン",
           "より広範なエージェントマーケットプレイスとエコシステム"
         ]
       }
@@ -516,8 +551,27 @@
     "eyebrow": "$FROSTY · BaseStonk でローンチ · Base",
     "headline": "私たちが作るすべてに",
     "headlineAccent": "ひとつのトークン",
-    "subhead": "$FROSTY は FrostyFi、FrostyFunds ターミナル、ファンドリサーチをつなぎます。固定供給、誰も変更できない配分の小さな取引税、そしてホルダーへの USDC 報酬。プレセールなし、VC なし、ミントなし。",
-    "status": "コントラクトアドレスはローンチ時に公開します。FrostyFi と FrostyFunds の利用に必要なものはありません。",
+    "subhead": "$FROSTY は FrostyFi Agents と FrostyFi Hedge Funds をつなぎます。固定供給、誰も変更できない配分の小さな取引税、そしてホルダーへの USDC 報酬。プレセールなし、VC なし、ミントなし。",
+    "status": "コントラクトアドレスはローンチ時に公開します。どちらのプラットフォームの利用にも必要なものはありません。",
+    "usesTitle": "FROSTY の使い道",
+    "uses": [
+      {
+        "tag": "両プラットフォーム · ローンチ時から",
+        "title": "買い戻しとバーン",
+        "body": "トレジャリーはファンドのスワップ、利回りボールト、サブスクリプション、x402 から収益を得ます。その一部でプールから FROSTY を買い、バーンします。"
+      },
+      {
+        "tag": "Hedge Funds · ローンチ後",
+        "title": "リサーチを FROSTY で支払う",
+        "body": "レポートは 1 件 0.14 USDC、FROSTY で支払うと 0.10 ドルです。"
+      },
+      {
+        "tag": "Hedge Funds · 予定",
+        "title": "ファンド手数料を FROSTY で",
+        "body": "ファンドマネージャーはプロトコル手数料を FROSTY で半額で支払え、その FROSTY はバーンされます。"
+      }
+    ],
+    "holdersTitle": "すべてのホルダーに",
     "pillars": [
       {
         "title": "供給量 10 億、固定",
@@ -530,18 +584,6 @@
       {
         "title": "増え続ける流動性",
         "body": "さらに 4 分の 1 が、課税される取引ごとにプールへ追加されます。市場を厚くし、引き出すことはできません。"
-      },
-      {
-        "title": "買い戻しとバーン",
-        "body": "トレジャリーはファンドのスワップ、利回りボールト、サブスクリプション、x402 から収益を得ます。その一部でプールから FROSTY を買い、バーンします。"
-      },
-      {
-        "title": "リサーチ割引",
-        "body": "近日公開：FROSTY ホルダーは、ファンドの資産に関する AI ブリーフと評価である FrostyFunds リサーチを割引価格で利用できます。"
-      },
-      {
-        "title": "ファンド手数料を FROSTY で",
-        "body": "予定：ファンドマネージャーは FrostyFunds のプロトコル手数料を FROSTY で半額で支払え、その FROSTY はバーンされます。"
       }
     ],
     "callout": {
@@ -552,7 +594,59 @@
     },
     "cta": {
       "tokenomics": "$FROSTY のページを読む",
-      "funds": "FrostyFunds を開く"
+      "agents": "FrostyFi Agents を開く",
+      "funds": "FrostyFi Hedge Funds を開く"
     }
+  },
+  "hedgeFunds": {
+    "eyebrow": "FrostyFi Hedge Funds · Baseで稼働中",
+    "headline": "トークンとして保有できる",
+    "headlineAccent": "ヘッジファンド",
+    "subhead": "ファンドは株式、暗号資産、パーペチュアル、スポットを取引し、保有資産で利回りを得ます。各ファンドは保有できるトークンで、そのルールはオンチェーンにあります。",
+    "cta": {
+      "invest": "ファンドに投資する",
+      "start": "自分のファンドを始める"
+    },
+    "imageAlt": "株価チャートと、ファンドでその株式を購入するチケットを表示する FrostyFi Hedge Funds",
+    "features": [
+      {
+        "title": "株式",
+        "body": "Base 上のトークン化株式を、ファンドの中から売買します。"
+      },
+      {
+        "title": "暗号資産スポット",
+        "body": "BTC、ETH、Base のトークンを、それぞれのプールから。"
+      },
+      {
+        "title": "パーペチュアル",
+        "body": "暗号資産、株式、FX、金、原油を Veranta でロングまたはショート。"
+      },
+      {
+        "title": "利回りボールト",
+        "body": "レンジを管理するボールトが取引手数料を得て、毎日再投資します。"
+      },
+      {
+        "title": "自動ヘッジ",
+        "body": "トレール幅とレバレッジを選ぶだけ。価格が高値から下がるとショートが開き、回復すると閉じます。"
+      },
+      {
+        "title": "リサーチ",
+        "body": "あらゆる株式、ETF、暗号資産ペアのレポートを 0.14 USDC で。マーケットカレンダーも利用できます。"
+      }
+    ],
+    "facts": [
+      {
+        "title": "入金も出金も USDC",
+        "body": "投資家は USDC で入金し、USDC で出金します。"
+      },
+      {
+        "title": "公開されたコントラクト",
+        "body": "ファンドとボールトのコントラクトは GitHub で公開されています。"
+      },
+      {
+        "title": "自動化は出金できません",
+        "body": "できるのはヘッジの開始と終了だけです。マネージャーがオフにできます。"
+      }
+    ]
   }
 }

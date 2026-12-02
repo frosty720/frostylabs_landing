@@ -18,19 +18,19 @@ interface Phase {
 const PHASES: Phase[] = [
 	{
 		icon: Check,
-		accent: 'text-[#67e8f9] border-[#67e8f9]/30 bg-[#67e8f9]/[0.08]',
-		itemCount: 6,
+		accent: 'text-[#3c8aff] border-[#3c8aff]/30 bg-[#3c8aff]/[0.08]',
+		itemCount: 7,
 	},
 	{
 		icon: Hammer,
-		accent: 'text-[#a78bfa] border-[#a78bfa]/30 bg-[#a78bfa]/[0.08]',
-		itemCount: 3,
+		accent: 'text-[#3c8aff] border-[#3c8aff]/30 bg-[#3c8aff]/[0.08]',
+		itemCount: 5,
 	},
 	{
 		icon: Snowflake,
-		accent: 'text-[#c4b5fd] border-[#a78bfa]/40 bg-[#a78bfa]/10',
+		accent: 'text-[#3c8aff] border-[#3c8aff]/40 bg-[#3c8aff]/10',
 		teaser: true,
-		itemCount: 3,
+		itemCount: 6,
 	},
 ];
 
@@ -48,11 +48,11 @@ export function Roadmap() {
 	const t = useTranslations('roadmapSection');
 	return (
 		<section id='roadmap' className='mx-auto max-w-6xl px-6 py-28'>
-			<span className='mono-label text-[#67e8f9]'>{t('eyebrow')}</span>
+			<span className='mono-label text-[#3c8aff]'>{t('eyebrow')}</span>
 			<h2 className='mt-3 text-4xl font-semibold tracking-tight md:text-5xl'>
 				{t('heading')} <span className='aurora-text'>{t('headingHighlight')}</span>
 			</h2>
-			<p className='mt-4 max-w-xl text-[#aab2c5]'>{t('description')}</p>
+			<p className='mt-4 max-w-xl text-[#b1b7c3]'>{t('description')}</p>
 
 			<motion.div
 				variants={container}
@@ -69,7 +69,7 @@ export function Roadmap() {
 							variants={item}
 							className={`flex flex-col rounded-2xl border p-7 transition-all duration-300 hover:-translate-y-1 ${
 								phase.teaser
-									? 'border-dashed border-[#a78bfa]/30 bg-gradient-to-br from-[#a78bfa]/[0.06] to-transparent'
+									? 'border-dashed border-[#3c8aff]/30 bg-[#3c8aff]/[0.04]'
 									: 'border-white/10 bg-white/[0.02] hover:border-white/25'
 							}`}
 						>
@@ -92,9 +92,9 @@ export function Roadmap() {
 								{Array.from({ length: phase.itemCount }, (_, itemIndex) => (
 									<li
 										key={itemIndex}
-										className='flex items-start gap-3 text-sm text-[#aab2c5]'
+										className='flex items-start gap-3 text-sm text-[#b1b7c3]'
 									>
-										<span className='mt-2 h-1 w-1 shrink-0 rounded-full bg-[#67e8f9]' />
+										<span className='mt-2 h-1 w-1 shrink-0 rounded-full bg-[#3c8aff]' />
 										<span>{t(`phases.${index}.items.${itemIndex}`)}</span>
 									</li>
 								))}

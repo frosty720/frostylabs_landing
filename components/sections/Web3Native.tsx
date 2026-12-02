@@ -33,7 +33,7 @@ export function Web3Native() {
 					whileInView='visible'
 					viewport={{ once: true, margin: '-15%' }}
 				>
-					<motion.span variants={item} className='mono-label block text-[#67e8f9]'>
+					<motion.span variants={item} className='mono-label block text-[#3c8aff]'>
 						{t('eyebrow')}
 					</motion.span>
 					<motion.h2
@@ -42,7 +42,7 @@ export function Web3Native() {
 					>
 						{t('headingLead')} <span className='aurora-text'>{t('headingHighlight')}</span>
 					</motion.h2>
-					<motion.p variants={item} className='mt-4 max-w-xl text-[#aab2c5]'>
+					<motion.p variants={item} className='mt-4 max-w-xl text-[#b1b7c3]'>
 						{t('intro')}
 					</motion.p>
 
@@ -58,12 +58,12 @@ export function Web3Native() {
 									variants={item}
 									className='group flex flex-col rounded-2xl border border-white/10 bg-white/[0.02] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-white/25 hover:bg-white/[0.04]'
 								>
-									<span className='flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#a78bfa] transition-colors duration-200 group-hover:text-[#67e8f9]'>
+									<span className='flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#3c8aff] transition-colors duration-200 group-hover:text-[#3c8aff]'>
 										<Icon className='h-5 w-5' strokeWidth={1.75} />
 									</span>
 									<h3 className='mt-5 text-lg font-medium text-white'>{t(`items.${index}.title`)}</h3>
-									<p className='mt-1.5 flex-1 text-sm text-[#aab2c5]'>{t(`items.${index}.body`)}</p>
-									<span className='mono-label mt-5 inline-flex w-fit items-center rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[#67e8f9]'>
+									<p className='mt-1.5 flex-1 text-sm text-[#b1b7c3]'>{t(`items.${index}.body`)}</p>
+									<span className='mono-label mt-5 inline-flex w-fit items-center rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-[#3c8aff]'>
 										{t(`items.${index}.tag`)}
 									</span>
 								</motion.div>
@@ -74,7 +74,7 @@ export function Web3Native() {
 					{/* PROOF — real on-chain artifacts, click through and verify */}
 					<motion.div variants={item} className='mt-20'>
 						<div className='flex items-center gap-3'>
-							<span className='mono-label whitespace-nowrap text-[#67e8f9]'>
+							<span className='mono-label whitespace-nowrap text-[#3c8aff]'>
 								{t('proofEyebrow')}
 							</span>
 							<span className='h-px flex-1 bg-white/10' />
@@ -82,7 +82,7 @@ export function Web3Native() {
 						<h3 className='mt-4 max-w-2xl text-2xl font-medium text-white md:text-3xl'>
 							{t('proofHeadingLead')} <span className='aurora-text'>{t('proofHeadingHighlight')}</span>
 						</h3>
-						<p className='mt-2 max-w-xl text-sm text-[#aab2c5]'>
+						<p className='mt-2 max-w-xl text-sm text-[#b1b7c3]'>
 							{t('proofIntro')}
 						</p>
 
@@ -98,11 +98,11 @@ export function Web3Native() {
 									<span className='h-3 w-3 rounded-full bg-[#ff5f57]' />
 									<span className='h-3 w-3 rounded-full bg-[#febc2e]' />
 									<span className='h-3 w-3 rounded-full bg-[#28c840]' />
-									<span className='mono-label ml-3 truncate text-[#aab2c5]'>
+									<span className='mono-label ml-3 truncate text-[#b1b7c3]'>
 										8004scan.io/agents/base/54630
 									</span>
 								</div>
-								<div className='relative aspect-[4/3] w-full overflow-hidden bg-[#0a0b12]'>
+								<div className='relative aspect-[4/3] w-full overflow-hidden bg-[#0a0b0d]'>
 									<video
 										src='/recordings/onchain-proof.mp4'
 										poster='/recordings/onchain-proof.poster.jpg'
@@ -118,11 +118,11 @@ export function Web3Native() {
 										<p className='text-sm font-medium text-white'>
 											{t('cardIdentity.title')}
 										</p>
-										<p className='mt-0.5 text-xs text-[#aab2c5]'>
+										<p className='mt-0.5 text-xs text-[#b1b7c3]'>
 											{t('cardIdentity.caption')}
 										</p>
 									</div>
-									<span className='mono-label shrink-0 text-[#67e8f9] transition-colors group-hover:text-white'>
+									<span className='mono-label shrink-0 text-[#3c8aff] transition-colors group-hover:text-white'>
 										{t('cardIdentity.cta')} ↗
 									</span>
 								</div>
@@ -139,11 +139,11 @@ export function Web3Native() {
 									<span className='h-3 w-3 rounded-full bg-[#ff5f57]' />
 									<span className='h-3 w-3 rounded-full bg-[#febc2e]' />
 									<span className='h-3 w-3 rounded-full bg-[#28c840]' />
-									<span className='mono-label ml-3 truncate text-[#aab2c5]'>
+									<span className='mono-label ml-3 truncate text-[#b1b7c3]'>
 										basescan.org/tx/0x56fd9a…2f98
 									</span>
 								</div>
-								<div className='relative aspect-[4/3] w-full overflow-hidden bg-[#0a0b12]'>
+								<div className='relative aspect-[4/3] w-full overflow-hidden bg-[#0a0b0d]'>
 									{/* eslint-disable-next-line @next/next/no-img-element */}
 									<img
 										src='/screenshots/proof-x402.png'
@@ -156,11 +156,11 @@ export function Web3Native() {
 										<p className='text-sm font-medium text-white'>
 											{t('cardPayment.title')}
 										</p>
-										<p className='mt-0.5 text-xs text-[#aab2c5]'>
+										<p className='mt-0.5 text-xs text-[#b1b7c3]'>
 											{t('cardPayment.caption')}
 										</p>
 									</div>
-									<span className='mono-label shrink-0 text-[#67e8f9] transition-colors group-hover:text-white'>
+									<span className='mono-label shrink-0 text-[#3c8aff] transition-colors group-hover:text-white'>
 										{t('cardPayment.cta')} ↗
 									</span>
 								</div>

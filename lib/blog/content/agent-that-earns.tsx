@@ -111,7 +111,7 @@ export function AgentThatEarns() {
 				</UL>
 				<P>
 					That&apos;s it. Your agent now speaks <Strong>x402</Strong>: when someone calls it, they
-					get an HTTP <code className='rounded bg-white/10 px-1.5 py-0.5 font-mono-accent text-[14px] text-[#67e8f9]'>402 Payment Required</code>, their client pays in USDC, and the call goes
+					get an HTTP <code className='rounded bg-white/10 px-1.5 py-0.5 font-mono-accent text-[14px] text-[#3c8aff]'>402 Payment Required</code>, their client pays in USDC, and the call goes
 					through. (The 402 status code has been reserved in the HTTP spec since 1997 and went
 					unused for nearly three decades — x402 is what finally makes it real.)
 				</P>

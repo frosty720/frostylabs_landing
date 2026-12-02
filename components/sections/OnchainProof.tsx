@@ -35,7 +35,7 @@ export function OnchainProof() {
 						<span className='h-3 w-3 rounded-full bg-[#ff5f57]' />
 						<span className='h-3 w-3 rounded-full bg-[#febc2e]' />
 						<span className='h-3 w-3 rounded-full bg-[#28c840]' />
-						<span className='mono-label ml-3 text-[#aab2c5]'>arb-watcher.agent</span>
+						<span className='mono-label ml-3 text-[#b1b7c3]'>arb-watcher.agent</span>
 					</div>
 					{/* eslint-disable-next-line @next/next/no-img-element */}
 					<img
@@ -52,7 +52,7 @@ export function OnchainProof() {
 					whileInView='visible'
 					viewport={{ once: true, margin: '-15%' }}
 				>
-					<motion.span variants={item} className='mono-label block text-[#67e8f9]'>
+					<motion.span variants={item} className='mono-label block text-[#3c8aff]'>
 						{t('eyebrow')}
 					</motion.span>
 					<motion.h2
@@ -61,7 +61,7 @@ export function OnchainProof() {
 					>
 						{t('heading')} <span className='aurora-text'>{t('headingHighlight')}</span>
 					</motion.h2>
-					<motion.p variants={item} className='mt-4 max-w-md text-[#aab2c5]'>
+					<motion.p variants={item} className='mt-4 max-w-md text-[#b1b7c3]'>
 						{t('body')}
 					</motion.p>
 
@@ -73,12 +73,12 @@ export function OnchainProof() {
 									variants={item}
 									className='group flex items-start gap-4 rounded-xl border border-white/10 bg-white/[0.02] p-4 transition-colors duration-200 hover:border-white/20 hover:bg-white/[0.04]'
 								>
-									<span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#a78bfa] transition-colors duration-200 group-hover:text-[#67e8f9]'>
+									<span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#3c8aff] transition-colors duration-200 group-hover:text-[#3c8aff]'>
 										<Icon className='h-5 w-5' strokeWidth={1.75} />
 									</span>
 									<div>
 										<h3 className='font-medium text-white'>{t(`items.${index}.title`)}</h3>
-										<p className='mt-0.5 text-sm text-[#aab2c5]'>{t(`items.${index}.body`)}</p>
+										<p className='mt-0.5 text-sm text-[#b1b7c3]'>{t(`items.${index}.body`)}</p>
 									</div>
 								</motion.div>
 							);

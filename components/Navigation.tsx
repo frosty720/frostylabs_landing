@@ -19,8 +19,15 @@ interface NavLink {
 	href: string;
 	label: string;
 	external?: boolean;
-	highlight?: boolean;
 	icon?: React.ReactNode;
+	/** Desktop shows the icon alone; the label stays for screen readers and the mobile menu. */
+	iconOnly?: boolean;
+}
+
+interface CtaLink {
+	href: string;
+	label: string;
+	className: string;
 }
 
 export function Navigation() {
@@ -48,29 +55,36 @@ export function Navigation() {
 	const currentLocale = SUPPORTED_LOCALES.find((l) => l.code === locale);
 
 	const navLinks: NavLink[] = [
-		{ href: '/#how', label: t('product') },
-		{ href: '/#capabilities', label: t('capabilities') },
+		{ href: '/#how', label: t('agents') },
+		{ href: '/#hedge-funds', label: t('hedgeFunds') },
+		{ href: '/#frostydao', label: t('frosty') },
 		{ href: '/#roadmap', label: t('roadmap') },
 		{ href: '/#pricing', label: t('pricing') },
 		{ href: '/blog', label: t('blog') },
 		{ href: '/about', label: t('about') },
 		{ href: SITE.docs, label: t('docs'), external: true },
-		{ href: SITE.github, label: t('github'), external: true, icon: <Github className='w-4 h-4' /> },
+		{
+			href: SITE.github,
+			label: t('github'),
+			external: true,
+			icon: <Github className='w-4 h-4' />,
+			iconOnly: true,
+		},
 	];
 
-	const ctaLink: NavLink = {
-		href: SITE.appUrl,
-		label: t('launchApp'),
-		external: true,
-		highlight: true,
-	};
+	// One button per platform (founder 2026-12-01): white opens FrostyFi Agents, Base blue
+	// opens FrostyFi Hedge Funds, the same pairing as the hero cards.
+	const ctaLinks: CtaLink[] = [
+		{ href: SITE.appUrl, label: t('ctaAgents'), className: 'bg-white text-[#0a0b0d]' },
+		{ href: SITE.fundsUrl, label: t('ctaFunds'), className: 'bg-[#0000ff] text-white' },
+	];
 
 	return (
 		<nav
 			className={[
 				'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
 				scrolled
-					? 'bg-[#05060b]/70 backdrop-blur-md border-b border-white/5'
+					? 'bg-[#0a0b0d]/70 backdrop-blur-md border-b border-white/5'
 					: 'bg-transparent border-b border-transparent',
 			].join(' ')}
 		>
@@ -91,7 +105,7 @@ export function Navigation() {
 					</Link>
 
 					{/* Desktop Navigation */}
-					<div className='hidden md:flex items-center gap-6'>
+					<div className='hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap'>
 						{navLinks.map((link) => (
 							<a
 								key={link.href}
@@ -101,7 +115,7 @@ export function Navigation() {
 								className='flex items-center gap-1.5 text-sm text-white/70 hover:text-white transition-colors duration-200'
 							>
 								{link.icon}
-								{link.label}
+								{link.iconOnly ? <span className='sr-only'>{link.label}</span> : link.label}
 							</a>
 						))}
 
@@ -110,12 +124,13 @@ export function Navigation() {
 							<DropdownMenuTrigger asChild>
 								<Button
 									variant='outline'
+									aria-label={currentLocale?.name}
 									className='bg-white/5 text-white/70 border border-white/10 rounded-lg px-3 py-1.5 text-sm hover:border-white/20 hover:text-white hover:bg-white/10 transition-all duration-200'
 								>
-									{currentLocale?.name || '🇺🇸 English'}
+									{locale.toUpperCase()}
 								</Button>
 							</DropdownMenuTrigger>
-							<DropdownMenuContent className='bg-[#0b0f17] border-white/10'>
+							<DropdownMenuContent className='bg-[#121317] border-white/10'>
 								{SUPPORTED_LOCALES.map((loc) => (
 									<DropdownMenuItem
 										key={loc.code}
@@ -128,20 +143,23 @@ export function Navigation() {
 							</DropdownMenuContent>
 						</DropdownMenu>
 
-						{/* CTA */}
-						<a
-							href={ctaLink.href}
-							target='_blank'
-							rel='noopener noreferrer'
-							className='inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#22d3ee] to-[#a78bfa] hover:opacity-90 transition-opacity duration-200'
-						>
-							{ctaLink.label}
-						</a>
+						{/* One CTA per platform */}
+						{ctaLinks.map((cta) => (
+							<a
+								key={cta.href}
+								href={cta.href}
+								target='_blank'
+								rel='noopener noreferrer'
+								className={`inline-flex items-center px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity duration-200 ${cta.className}`}
+							>
+								{cta.label}
+							</a>
+						))}
 					</div>
 
 					{/* Mobile Menu Button */}
 					<button
-						className='md:hidden text-white/70 hover:text-white transition-colors'
+						className='xl:hidden text-white/70 hover:text-white transition-colors'
 						onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
 						aria-label='Toggle mobile menu'
 					>
@@ -151,7 +169,7 @@ export function Navigation() {
 
 				{/* Mobile Menu */}
 				{mobileMenuOpen && (
-					<div className='md:hidden mt-4 pb-4 border-t border-white/5 pt-4'>
+					<div className='xl:hidden mt-4 pb-4 border-t border-white/5 pt-4'>
 						<div className='flex flex-col gap-4'>
 							{navLinks.map((link) => (
 								<a
@@ -167,16 +185,19 @@ export function Navigation() {
 								</a>
 							))}
 
-							{/* Mobile CTA */}
-							<a
-								href={ctaLink.href}
-								target='_blank'
-								rel='noopener noreferrer'
-								className='inline-flex items-center justify-center px-4 py-2 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-[#22d3ee] to-[#a78bfa] hover:opacity-90 transition-opacity duration-200'
-								onClick={() => setMobileMenuOpen(false)}
-							>
-								{ctaLink.label}
-							</a>
+							{/* Mobile CTAs, one per platform */}
+							{ctaLinks.map((cta) => (
+								<a
+									key={cta.href}
+									href={cta.href}
+									target='_blank'
+									rel='noopener noreferrer'
+									className={`inline-flex items-center justify-center px-4 py-2 rounded-full text-sm font-semibold hover:opacity-90 transition-opacity duration-200 ${cta.className}`}
+									onClick={() => setMobileMenuOpen(false)}
+								>
+									{cta.label}
+								</a>
+							))}
 
 							{/* Mobile Language Selector */}
 							<DropdownMenu>
@@ -188,7 +209,7 @@ export function Navigation() {
 										{currentLocale?.name || '🇺🇸 English'}
 									</Button>
 								</DropdownMenuTrigger>
-								<DropdownMenuContent className='bg-[#0b0f17] border-white/10 w-full'>
+								<DropdownMenuContent className='bg-[#121317] border-white/10 w-full'>
 									{SUPPORTED_LOCALES.map((loc) => (
 										<DropdownMenuItem
 											key={loc.code}

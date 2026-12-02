@@ -45,13 +45,8 @@ export function FAQ() {
 
 			<section
 				id='faq'
-				className='relative py-24 overflow-hidden'
-				style={{ background: 'radial-gradient(100% 80% at 80% 10%, rgba(167,139,250,.12), transparent 55%), radial-gradient(90% 70% at 10% 90%, rgba(34,211,238,.10), transparent 55%), #05060b' }}
+				className='relative py-24 overflow-hidden bg-[#0a0b0d]'
 			>
-				{/* Subtle ambient glows */}
-				<div className='absolute top-24 right-24 w-80 h-80 bg-violet-500/8 rounded-full blur-3xl pointer-events-none' />
-				<div className='absolute bottom-24 left-24 w-72 h-72 bg-cyan-500/8 rounded-full blur-3xl pointer-events-none' />
-
 				<div className='container mx-auto px-6 relative z-10'>
 					{/* Heading */}
 					<motion.div
@@ -62,8 +57,8 @@ export function FAQ() {
 						className='text-center mb-16'
 					>
 						<div className='inline-flex items-center gap-2 bg-white/5 border border-white/10 px-5 py-1.5 rounded-full mb-6'>
-							<HelpCircle className='w-3.5 h-3.5 text-cyan-400' />
-							<span className='mono-label text-cyan-400'>FAQ</span>
+							<HelpCircle className='w-3.5 h-3.5 text-[#3c8aff]' />
+							<span className='mono-label text-[#3c8aff]'>FAQ</span>
 						</div>
 
 						<h2 className='text-5xl md:text-6xl font-display font-bold mb-5'>
@@ -96,14 +91,14 @@ export function FAQ() {
 										<button
 											onClick={() => toggleQuestion(index)}
 											aria-expanded={isOpen}
-											className='w-full text-left px-6 py-5 flex items-start justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/50 rounded-xl'
+											className='w-full text-left px-6 py-5 flex items-start justify-between gap-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3c8aff]/50 rounded-xl'
 										>
 											<span className='text-base font-semibold text-white/90 leading-snug'>
 												{item.question}
 											</span>
 											<span className='flex-shrink-0 mt-0.5 text-slate-400'>
 												{isOpen ? (
-													<Minus className='w-4 h-4 text-cyan-400' />
+													<Minus className='w-4 h-4 text-[#3c8aff]' />
 												) : (
 													<Plus className='w-4 h-4' />
 												)}

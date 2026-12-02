@@ -10,22 +10,51 @@
     "features": "Características",
     "pricing": "Precios",
     "about": "Acerca de",
-    "product": "Producto",
-    "capabilities": "Capacidades",
     "roadmap": "Hoja de ruta",
     "docs": "Documentación",
-    "launchApp": "FrostyFi App",
     "github": "GitHub",
     "twitter": "Twitter",
-    "blog": "Blog"
+    "blog": "Blog",
+    "agents": "FrostyFi Agents",
+    "hedgeFunds": "Hedge Funds",
+    "frosty": "$FROSTY",
+    "ctaAgents": "Agents",
+    "ctaFunds": "Hedge Funds"
   },
   "hero": {
-    "headline": "Crea agentes de IA que <accent>cobran</accent>, on-chain",
-    "badge": "En vivo en Base",
-    "title": "Crea agentes autónomos on-chain",
-    "description": "La plataforma visual para agentes de IA que actúan on-chain. Descríbelo, constrúyelo visualmente, despliégalo: flujos de trabajo que pagan por llamada con x402.",
-    "launchApp": "FrostyFi App",
-    "watchDemo": "Ver demo"
+    "badge": "Dos plataformas · En vivo en Base",
+    "headline": "Agentes de IA y fondos de cobertura, <accent>on-chain</accent>",
+    "description": "FrostyLabs crea FrostyFi Agents, donde construyes agentes de IA que cobran, y FrostyFi Hedge Funds, donde creas un fondo de cobertura tokenizado o inviertes en uno. Un token, $FROSTY, los conecta.",
+    "platforms": {
+      "agents": {
+        "label": "FrostyFi Agents · app.frostylabs.ai",
+        "title": "Crea agentes de IA que cobran",
+        "body": "Describe un agente, constrúyelo en un lienzo visual y despliégalo. Sus flujos de trabajo se cobran por llamada con x402.",
+        "points": [
+          "Constructor visual de flujos de trabajo, con flujos esbozados por IA",
+          "Swaps, perps y acciones tokenizadas en un solo lienzo",
+          "Identidad on-chain y firma que siguen bajo tu custodia"
+        ],
+        "cta": "Abrir FrostyFi Agents",
+        "videoLabel": "Un agente de FrostyFi ejecutándose en vivo en el lienzo visual"
+      },
+      "funds": {
+        "label": "FrostyFi Hedge Funds · frostyfi.fund",
+        "title": "Crea un fondo de cobertura on-chain o invierte en uno",
+        "body": "Los fondos operan acciones, cripto y perps, y obtienen rendimiento de lo que tienen. Cada fondo es un token que puedes tener.",
+        "points": [
+          "Las reglas de cada fondo están on-chain, y depositas y retiras en USDC",
+          "Bóvedas de rendimiento que reinvierten cada día, con coberturas automáticas",
+          "Informes de investigación sobre cualquier acción, ETF o par cripto"
+        ],
+        "cta": "Abrir FrostyFi Hedge Funds",
+        "videoLabel": "El escritorio de un fondo en FrostyFi Hedge Funds: un gráfico de precios, las posiciones del fondo y una orden para comprar una acción"
+      }
+    },
+    "tokenStrip": {
+      "text": "<strong>$FROSTY</strong>, que se lanza en BaseStonk, une ambas: recompras con los ingresos de cada plataforma, recompensas en USDC para los holders y pago de la investigación.",
+      "link": "Ver el token"
+    }
   },
   "stats": {
     "aiModels": "Modelos de IA",
@@ -477,13 +506,14 @@
   "roadmapSection": {
     "eyebrow": "Hoja de ruta",
     "heading": "Hacia dónde se dirige",
-    "headingHighlight": "FrostyFi",
-    "description": "Ya hay mucho disponible hoy. Esto es lo que está en vivo, lo que estamos construyendo a continuación y las apuestas a más largo plazo, incluyendo nuestro propio modelo y token.",
+    "headingHighlight": "FrostyLabs",
+    "description": "Ya hay mucho disponible hoy. Esto es lo que está en vivo, lo que estamos construyendo a continuación y las apuestas a más largo plazo.",
     "phases": [
       {
         "label": "Publicado",
         "title": "En vivo hoy",
         "items": [
+          "FrostyFi Hedge Funds: fondos tokenizados, bóvedas de rendimiento, coberturas automáticas e investigación",
           "Constructor visual de flujos de trabajo + generación de flujos de trabajo con IA",
           "Nodos de DEX EVM — Uniswap, SushiSwap y PancakeSwap (swaps + liquidez, multicadena)",
           "Hyperliquid — perps, spot y acciones tokenizadas HIP-3 24/7, divisas y oro",
@@ -496,6 +526,8 @@
         "label": "Siguiente",
         "title": "En desarrollo",
         "items": [
+          "$FROSTY se lanza en BaseStonk, emparejado con USDC. Nada en ninguna de las dos plataformas lo requiere",
+          "Paga la investigación en FROSTY",
           "Un modelo experto en flujos de trabajo, ajustado para esbozar y depurar agentes a partir de una descripción en lenguaje natural",
           "Más integraciones y acciones on-chain, publicadas a un ritmo constante",
           "Mayor observabilidad de las ejecuciones, alertas y analíticas"
@@ -505,8 +537,11 @@
         "label": "Planificado",
         "title": "En el horizonte",
         "items": [
-          "$FROST — obtenido por los clientes de pago, redirige la economía de la red hacia las personas que la construyen y la usan",
-          "Respaldado por ingresos y con una oferta limitada on-chain, se lanzará cuando estemos listos: no está en vivo y nada en FrostyFi lo requiere hoy",
+          "Agentes de FrostyFi para gestores de fondos, dentro de FrostyFi Hedge Funds",
+          "Los fondos toman USDC prestado con las acciones que tienen como garantía",
+          "FrostyFi Hedge Funds en una segunda cadena",
+          "Acciones del fondo con una sola firma",
+          "Comisiones de fondos pagadas en FROSTY a mitad de precio, y quemadas",
           "Un marketplace y ecosistema de agentes más amplio"
         ]
       }
@@ -516,8 +551,27 @@
     "eyebrow": "$FROSTY · Se lanza en BaseStonk · Base",
     "headline": "Un token para",
     "headlineAccent": "todo lo que construimos",
-    "subhead": "$FROSTY une FrostyFi, la terminal de FrostyFunds y la investigación de fondos. Suministro fijo, un pequeño impuesto de trading con un reparto que nadie puede cambiar y recompensas en USDC para los holders. Sin preventa, sin VC, sin acuñación.",
-    "status": "Dirección del contrato: se publica en el lanzamiento. No necesitas nada para usar FrostyFi o FrostyFunds.",
+    "subhead": "$FROSTY une FrostyFi Agents y FrostyFi Hedge Funds. Suministro fijo, un pequeño impuesto de trading con un reparto que nadie puede cambiar y recompensas en USDC para los holders. Sin preventa, sin VC, sin acuñación.",
+    "status": "Dirección del contrato: se publica en el lanzamiento. No necesitas nada para usar ninguna de las dos plataformas.",
+    "usesTitle": "Dónde se usa FROSTY",
+    "uses": [
+      {
+        "tag": "Ambas plataformas · desde el lanzamiento",
+        "title": "Recompras y quemas",
+        "body": "La tesorería gana con los swaps de los fondos, las bóvedas de rendimiento, las suscripciones y x402. Una parte compra FROSTY en el pool y lo quema."
+      },
+      {
+        "tag": "Hedge Funds · tras el lanzamiento",
+        "title": "Paga la investigación en FROSTY",
+        "body": "Un informe cuesta 0,14 USDC, o 0,10 $ si pagas en FROSTY."
+      },
+      {
+        "tag": "Hedge Funds · previsto",
+        "title": "Comisiones de fondos en FROSTY",
+        "body": "Los gestores pagan la comisión del protocolo en FROSTY a mitad de precio, y ese FROSTY se quema."
+      }
+    ],
+    "holdersTitle": "Para cada holder",
     "pillars": [
       {
         "title": "1B de suministro, fijo",
@@ -530,18 +584,6 @@
       {
         "title": "Liquidez que solo crece",
         "body": "Otra cuarta parte se añade al pool en cada operación con impuesto. Profundiza el mercado y no se puede retirar."
-      },
-      {
-        "title": "Recompras y quemas",
-        "body": "La tesorería gana con los swaps de los fondos, las bóvedas de rendimiento, las suscripciones y x402. Una parte compra FROSTY en el pool y lo quema."
-      },
-      {
-        "title": "Descuento en investigación",
-        "body": "Próximamente: los holders de FROSTY pagan menos por la investigación de FrostyFunds, los informes y calificaciones con IA de los activos de un fondo."
-      },
-      {
-        "title": "Comisiones de fondos en FROSTY",
-        "body": "Previsto: los gestores pagan la comisión del protocolo de FrostyFunds en FROSTY a mitad de precio, y ese FROSTY se quema."
       }
     ],
     "callout": {
@@ -552,7 +594,59 @@
     },
     "cta": {
       "tokenomics": "Ver la página de $FROSTY",
-      "funds": "Abrir FrostyFunds"
+      "agents": "Abrir FrostyFi Agents",
+      "funds": "Abrir FrostyFi Hedge Funds"
     }
+  },
+  "hedgeFunds": {
+    "eyebrow": "FrostyFi Hedge Funds · En vivo en Base",
+    "headline": "Un fondo de cobertura que puedes tener",
+    "headlineAccent": "como un token",
+    "subhead": "Los fondos operan acciones, cripto, perps y spot, y obtienen rendimiento de lo que tienen. Cada fondo es un token que puedes tener, con sus reglas on-chain.",
+    "cta": {
+      "invest": "Invertir en un fondo",
+      "start": "Crea tu propio fondo"
+    },
+    "imageAlt": "FrostyFi Hedge Funds mostrando el gráfico de una acción y una orden para comprarla para un fondo",
+    "features": [
+      {
+        "title": "Acciones",
+        "body": "Acciones tokenizadas en Base, compradas y vendidas desde el propio fondo."
+      },
+      {
+        "title": "Cripto spot",
+        "body": "BTC, ETH y tokens de Base, desde sus propios pools."
+      },
+      {
+        "title": "Perps",
+        "body": "Largos o cortos en cripto, acciones, divisas, oro y petróleo en Veranta."
+      },
+      {
+        "title": "Bóvedas de rendimiento",
+        "body": "Bóvedas de rango gestionado que ganan comisiones de trading y las reinvierten cada día."
+      },
+      {
+        "title": "Coberturas automáticas",
+        "body": "Elige un trailing y un apalancamiento. Se abre un corto cuando el precio cae desde su máximo y se cierra cuando se recupera."
+      },
+      {
+        "title": "Investigación",
+        "body": "Un informe escrito sobre cualquier acción, ETF o par cripto por 0,14 USDC, además de un calendario de mercado."
+      }
+    ],
+    "facts": [
+      {
+        "title": "USDC al entrar, USDC al salir",
+        "body": "Los inversores depositan y retiran en USDC."
+      },
+      {
+        "title": "Contratos abiertos",
+        "body": "Los contratos de los fondos y las bóvedas son públicos en GitHub."
+      },
+      {
+        "title": "La automatización no puede retirar",
+        "body": "Puede abrir y cerrar coberturas. El gestor puede desactivarla."
+      }
+    ]
   }
 }

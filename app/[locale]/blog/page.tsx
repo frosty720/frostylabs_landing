@@ -21,11 +21,11 @@ export default function BlogIndexPage() {
 	const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 
 	return (
-		<main className='min-h-screen bg-[#05060b] text-[#f2f0ff]'>
+		<main className='min-h-screen bg-[#0a0b0d] text-[#ffffff]'>
 			<Navigation />
 
 			<header className='container mx-auto px-6 pt-32 pb-12'>
-				<p className='font-mono-accent text-sm uppercase tracking-widest text-[#22d3ee]'>
+				<p className='font-mono-accent text-sm uppercase tracking-widest text-[#3c8aff]'>
 					The build log
 				</p>
 				<h1 className='mt-3 font-display text-4xl md:text-5xl font-bold tracking-tight'>Blog</h1>
@@ -41,7 +41,7 @@ export default function BlogIndexPage() {
 						<Link
 							key={post.slug}
 							href={`/blog/${post.slug}`}
-							className='group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0f17] transition-all duration-200 hover:border-white/20 hover:shadow-2xl hover:shadow-black/40'
+							className='group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#121317] transition-all duration-200 hover:border-white/20 hover:shadow-2xl hover:shadow-black/40'
 						>
 							<div className='relative aspect-[1200/630] overflow-hidden border-b border-white/10'>
 								<Image
@@ -58,7 +58,7 @@ export default function BlogIndexPage() {
 									<span>·</span>
 									<span>{post.readingTime}</span>
 								</div>
-								<h2 className='mt-3 font-display text-xl font-semibold tracking-tight text-[#f2f0ff] group-hover:text-white'>
+								<h2 className='mt-3 font-display text-xl font-semibold tracking-tight text-[#ffffff] group-hover:text-white'>
 									{post.title}
 								</h2>
 								<p className='mt-2 flex-1 text-sm leading-6 text-white/60'>{post.description}</p>

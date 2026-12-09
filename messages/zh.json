@@ -548,11 +548,21 @@
     ]
   },
   "frostyDao": {
-    "eyebrow": "$FROSTY · 在 BaseStonk 上线 · Base",
+    "eyebrow": "$FROSTY · 已在 BaseStonk 上线 · Base",
     "headline": "一个代币，连接",
     "headlineAccent": "我们打造的一切",
     "subhead": "$FROSTY 连接 FrostyFi Agents 和 FrostyFi Hedge Funds。固定供应量，一笔小额交易税且分配无人能改，持有者获得 USDC 奖励。无预售，无 VC，无增发。",
-    "status": "合约地址将在上线时公布。使用任一平台都无需持有任何代币。",
+    "live": {
+      "label": "已在 BaseStonk 上线",
+      "contract": "Basescan 上的 FROSTY 合约",
+      "trade": "在 BaseStonk 交易",
+      "price": "价格",
+      "marketCap": "市值",
+      "holders": "持有者",
+      "volume24h": "24 小时成交量",
+      "source": "市场数据来自 BaseStonk，每分钟更新。使用任一平台都无需持有任何代币。",
+      "noData": "暂时无法获取市场数据。使用任一平台都无需持有任何代币。"
+    },
     "usesTitle": "FROSTY 的用途",
     "uses": [
       {

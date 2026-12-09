@@ -1,7 +1,8 @@
 'use client';
 import { motion, type Variants } from 'framer-motion';
 import { Coins, Droplets, HandCoins } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useFormatter, useTranslations } from 'next-intl';
+import type { FrostyLive } from '@/lib/frostyLive';
 import { SITE } from '@/lib/site';
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -29,8 +30,21 @@ const item: Variants = {
 	visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: EASE_OUT } },
 };
 
-export function FrostyDao() {
+const USD = { style: 'currency', currency: 'USD' } as const;
+const COMPACT_USD = { ...USD, notation: 'compact', maximumFractionDigits: 1 } as const;
+
+export function FrostyDao({ live }: { live: FrostyLive | null }) {
 	const t = useTranslations('frostyDao');
+	const format = useFormatter();
+	// Founder 2026-12-09: FROSTY's market numbers from BaseStonk, shown only when the API answered
+	const stats = live
+		? [
+				{ key: 'price', value: format.number(live.priceUsd, { ...USD, maximumSignificantDigits: 3 }) },
+				{ key: 'marketCap', value: format.number(live.marketcapUsd, COMPACT_USD) },
+				{ key: 'holders', value: format.number(live.holders, { maximumFractionDigits: 0 }) },
+				{ key: 'volume24h', value: format.number(live.volume24hUsd, COMPACT_USD) },
+			]
+		: [];
 	return (
 		<section
 			id='frostydao'
@@ -57,13 +71,43 @@ export function FrostyDao() {
 						{t('subhead')}
 					</motion.p>
 
-					{/* Honest status — address published at launch */}
+					{/* Live since 2026-12-09: the contract always, the market numbers when BaseStonk answered */}
 					<motion.div
 						variants={item}
-						className='mt-6 inline-flex max-w-2xl items-center gap-2 rounded-full border border-[#3c8aff]/30 bg-[#3c8aff]/[0.06] px-4 py-2 text-sm text-[#3c8aff]'
+						className='mt-6 max-w-3xl rounded-2xl border border-[#3c8aff]/30 bg-[#3c8aff]/[0.06] p-5'
 					>
-						<span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#3c8aff]' />
-						{t('status')}
+						<div className='flex flex-wrap items-center gap-x-3 gap-y-1 text-sm'>
+							<span className='inline-flex items-center gap-2 text-[#3c8aff]'>
+								<span className='h-1.5 w-1.5 shrink-0 rounded-full bg-[#3c8aff]' />
+								{t('live.label')}
+							</span>
+							<a
+								href={SITE.frostyBasescan}
+								aria-label={t('live.contract')}
+								className='min-w-0 font-mono text-[#b1b7c3] wrap-break-word transition-colors hover:text-white'
+							>
+								{SITE.frostyToken}
+							</a>
+							<a
+								href={SITE.frostyTrade}
+								className='font-medium text-white transition-colors hover:text-[#3c8aff] sm:ml-auto'
+							>
+								{t('live.trade')} →
+							</a>
+						</div>
+						{stats.length > 0 && (
+							<dl className='mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4'>
+								{stats.map((stat) => (
+									<div key={stat.key}>
+										<dt className='mono-label text-[#8a919e]'>{t(`live.${stat.key}`)}</dt>
+										<dd className='mt-1 font-mono text-lg text-white tabular-nums'>{stat.value}</dd>
+									</div>
+								))}
+							</dl>
+						)}
+						<p className='mt-3 text-xs text-[#8a919e]'>
+							{stats.length > 0 ? t('live.source') : t('live.noData')}
+						</p>
 					</motion.div>
 
 					<motion.h3 variants={item} className='mt-14 text-[22px] font-medium text-white'>

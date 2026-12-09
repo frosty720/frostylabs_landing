@@ -548,11 +548,21 @@
     ]
   },
   "frostyDao": {
-    "eyebrow": "$FROSTY · Lancement sur BaseStonk · Base",
+    "eyebrow": "$FROSTY · En direct sur BaseStonk · Base",
     "headline": "Un seul token pour",
     "headlineAccent": "tout ce que nous construisons",
     "subhead": "$FROSTY relie FrostyFi Agents et FrostyFi Hedge Funds. Une offre fixe, une petite taxe de trading dont personne ne peut changer la répartition, et des récompenses en USDC pour les détenteurs. Pas de prévente, pas de VC, pas de mint.",
-    "status": "Adresse du contrat publiée au lancement. Rien n'est requis pour utiliser l'une ou l'autre plateforme.",
+    "live": {
+      "label": "En direct sur BaseStonk",
+      "contract": "Contrat FROSTY sur Basescan",
+      "trade": "Trader sur BaseStonk",
+      "price": "Prix",
+      "marketCap": "Capitalisation",
+      "holders": "Détenteurs",
+      "volume24h": "Volume 24 h",
+      "source": "Données de marché de BaseStonk, actualisées chaque minute. Rien n'est requis pour utiliser l'une ou l'autre plateforme.",
+      "noData": "Les données de marché sont indisponibles pour le moment. Rien n'est requis pour utiliser l'une ou l'autre plateforme."
+    },
     "usesTitle": "Où FROSTY est utilisé",
     "uses": [
       {

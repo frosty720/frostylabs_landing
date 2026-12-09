@@ -13,8 +13,10 @@ import { Roadmap } from '@/components/sections/Roadmap';
 import { Pricing } from '@/components/Pricing';
 import { FAQ } from '@/components/FAQ';
 import { Footer } from '@/components/Footer';
+import { getFrostyLive } from '@/lib/frostyLive';
 
-export default function Home() {
+export default async function Home() {
+	const frostyLive = await getFrostyLive();
 	return (
 		<main className='min-h-screen bg-[#0a0b0d] text-[#ffffff]'>
 			<Navigation />
@@ -27,7 +29,7 @@ export default function Home() {
 			<Capabilities />
 			<Web3Native />
 			<HedgeFunds />
-			<FrostyDao />
+			<FrostyDao live={frostyLive} />
 			<Roadmap />
 			<Pricing />
 			<FAQ />

@@ -548,11 +548,21 @@
     ]
   },
   "frostyDao": {
-    "eyebrow": "$FROSTY · BaseStonk에서 출시 · Base",
+    "eyebrow": "$FROSTY · BaseStonk에서 거래 중 · Base",
     "headline": "우리가 만드는 모든 것을 위한",
     "headlineAccent": "하나의 토큰",
     "subhead": "$FROSTY는 FrostyFi Agents와 FrostyFi Hedge Funds를 하나로 잇습니다. 고정 공급량, 누구도 바꿀 수 없는 배분의 작은 거래세, 그리고 홀더를 위한 USDC 보상. 프리세일, VC, 추가 발행 모두 없습니다.",
-    "status": "컨트랙트 주소는 출시 때 공개됩니다. 두 플랫폼 모두 쓰는 데 필요한 것은 없습니다.",
+    "live": {
+      "label": "BaseStonk에서 거래 중",
+      "contract": "Basescan의 FROSTY 컨트랙트",
+      "trade": "BaseStonk에서 거래",
+      "price": "가격",
+      "marketCap": "시가총액",
+      "holders": "보유자",
+      "volume24h": "24시간 거래량",
+      "source": "시장 데이터는 BaseStonk에서 가져오며 1분마다 갱신됩니다. 두 플랫폼 모두 쓰는 데 필요한 것은 없습니다.",
+      "noData": "지금은 시장 데이터를 불러올 수 없습니다. 두 플랫폼 모두 쓰는 데 필요한 것은 없습니다."
+    },
     "usesTitle": "FROSTY가 쓰이는 곳",
     "uses": [
       {

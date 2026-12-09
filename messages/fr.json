@@ -618,6 +618,11 @@
       "start": "Créer votre propre fonds"
     },
     "imageAlt": "FrostyFi Hedge Funds affichant le graphique d'une action et un ticket pour l'acheter pour un fonds",
+    "video": {
+      "play": "Lire la visite de FrostyFi Hedge Funds",
+      "title": "Visite de FrostyFi Hedge Funds",
+      "caption": "Regardez la visite de 10 minutes (en anglais)"
+    },
     "features": [
       {
         "title": "Actions",

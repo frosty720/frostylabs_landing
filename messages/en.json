@@ -618,6 +618,11 @@
       "start": "Start your own fund"
     },
     "imageAlt": "FrostyFi Hedge Funds showing a stock chart and a ticket to buy the stock for a fund",
+    "video": {
+      "play": "Play the FrostyFi Hedge Funds tour",
+      "title": "FrostyFi Hedge Funds tour",
+      "caption": "Watch the 10-minute tour (in English)"
+    },
     "features": [
       {
         "title": "Stocks",

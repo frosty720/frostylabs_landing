@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { SITE } from '@/lib/site';
+import { VideoTour } from './VideoTour';
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -91,6 +92,11 @@ export function HedgeFunds() {
 							/>
 						</motion.div>
 					</div>
+
+					{/* Founder 2026-12-09: the platform tour video, under the intro */}
+					<motion.div variants={item} className='mt-16'>
+						<VideoTour />
+					</motion.div>
 
 					<motion.div
 						variants={container}

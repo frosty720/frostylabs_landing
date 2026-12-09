@@ -618,6 +618,11 @@
       "start": "나만의 펀드 시작하기"
     },
     "imageAlt": "주식 차트와 펀드로 해당 주식을 매수하는 티켓을 보여주는 FrostyFi Hedge Funds",
+    "video": {
+      "play": "FrostyFi Hedge Funds 소개 영상 재생",
+      "title": "FrostyFi Hedge Funds 소개 영상",
+      "caption": "10분 소개 영상 보기 (영어)"
+    },
     "features": [
       {
         "title": "주식",

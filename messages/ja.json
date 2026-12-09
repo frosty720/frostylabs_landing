@@ -618,6 +618,11 @@
       "start": "自分のファンドを始める"
     },
     "imageAlt": "株価チャートと、ファンドでその株式を購入するチケットを表示する FrostyFi Hedge Funds",
+    "video": {
+      "play": "FrostyFi Hedge Funds の紹介動画を再生",
+      "title": "FrostyFi Hedge Funds 紹介動画",
+      "caption": "10 分の紹介動画を見る（英語）"
+    },
     "features": [
       {
         "title": "株式",

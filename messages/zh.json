@@ -618,6 +618,11 @@
       "start": "创建你自己的基金"
     },
     "imageAlt": "FrostyFi Hedge Funds 界面：股票图表，以及为基金买入该股票的订单",
+    "video": {
+      "play": "播放 FrostyFi Hedge Funds 介绍视频",
+      "title": "FrostyFi Hedge Funds 介绍视频",
+      "caption": "观看 10 分钟介绍视频（英文）"
+    },
     "features": [
       {
         "title": "股票",

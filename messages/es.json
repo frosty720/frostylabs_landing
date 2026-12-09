@@ -579,17 +579,17 @@
       },
       {
         "title": "Recompensas en USDC",
-        "body": "Una cuarta parte de la porción del impuesto de FROSTY se paga a los holders en USDC, de forma automática. Sin staking, sin bloqueos."
+        "body": "La mitad de la porción del impuesto de FROSTY se paga a los holders en USDC, de forma automática. Sin staking, sin bloqueos."
       },
       {
         "title": "Liquidez que solo crece",
-        "body": "Otra cuarta parte se añade al pool en cada operación con impuesto. Profundiza el mercado y no se puede retirar."
+        "body": "Una cuarta parte se añade al pool en cada operación con impuesto. Profundiza el mercado y no se puede retirar."
       }
     ],
     "callout": {
       "label": "Fijo para siempre",
-      "body": "1 % en compras, 3 % en ventas. Tras la parte de BaseStonk, la porción de FROSTY se reparte",
-      "accent": "a partes iguales entre holders, auto-liquidez, la tesorería y una parte declarada para el equipo",
+      "body": "1 % en compras, 1 % en ventas. Tras la parte de BaseStonk, la porción de FROSTY se reparte",
+      "accent": "la mitad para los holders, una cuarta parte para auto-liquidez y una cuarta parte para una parte declarada del equipo",
       "bodyEnd": ". Las tasas y el reparto quedan fijados en el contrato del pool en el lanzamiento y nunca pueden cambiar."
     },
     "cta": {

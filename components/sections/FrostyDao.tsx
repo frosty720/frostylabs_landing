@@ -6,9 +6,10 @@ import { SITE } from '@/lib/site';
 
 const EASE_OUT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-// The FROSTY token on BaseStonk (founder 2026-11-15): fixed supply, a 1% buy / 3% sell
-// tax split equally between holders, auto-liquidity, the treasury and the team. The
-// PERMA lock, bonds, POL and voting are retired. Full terms at docs.frostylabs.ai/docs/tokenomics.
+// The FROSTY token on BaseStonk (founder 2026-11-15): fixed supply; the PERMA lock, bonds,
+// POL and voting are retired. Tax (founder 2026-12-09, replaces 1% buy / 3% sell split four
+// ways): 1% buy / 1% sell, FROSTY's share 50% holders in USDC, 25% auto-liquidity, 25% team;
+// the treasury earns from platform revenue instead. Full terms at docs.frostylabs.ai/docs/tokenomics.
 //
 // Founder 2026-12-01: the section shows where FROSTY is used on each platform, then what
 // every holder gets. A use inside FrostyFi Agents alone is not decided, so none is listed.

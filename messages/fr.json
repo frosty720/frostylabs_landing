@@ -579,17 +579,17 @@
       },
       {
         "title": "Récompenses en USDC",
-        "body": "Un quart de la part de taxe de FROSTY est versé aux détenteurs en USDC, automatiquement. Pas de staking, pas de verrouillage."
+        "body": "La moitié de la part de taxe de FROSTY est versée aux détenteurs en USDC, automatiquement. Pas de staking, pas de verrouillage."
       },
       {
         "title": "Une liquidité qui ne fait que croître",
-        "body": "Un autre quart est ajouté au pool à chaque transaction taxée. Il approfondit le marché et ne peut pas être retiré."
+        "body": "Un quart est ajouté au pool à chaque transaction taxée. Il approfondit le marché et ne peut pas être retiré."
       }
     ],
     "callout": {
       "label": "Fixé pour toujours",
-      "body": "1 % à l'achat, 3 % à la vente. Après la part de BaseStonk, la part de FROSTY est répartie",
-      "accent": "à parts égales entre les détenteurs, l'auto-liquidité, la trésorerie et une part d'équipe déclarée",
+      "body": "1 % à l'achat, 1 % à la vente. Après la part de BaseStonk, la part de FROSTY est répartie",
+      "accent": "pour moitié aux détenteurs, un quart à l'auto-liquidité et un quart à une part d'équipe déclarée",
       "bodyEnd": ". Les taux et la répartition sont fixés dans le contrat du pool au lancement et ne pourront jamais changer."
     },
     "cta": {

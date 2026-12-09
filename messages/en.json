@@ -579,17 +579,17 @@
       },
       {
         "title": "Holder rewards in USDC",
-        "body": "A quarter of FROSTY's tax share is paid to holders in USDC, automatically. No staking, no locking."
+        "body": "Half of FROSTY's tax share is paid to holders in USDC, automatically. No staking, no locking."
       },
       {
         "title": "Liquidity that only grows",
-        "body": "Another quarter is added to the pool on every taxed trade. It deepens the market and can't be withdrawn."
+        "body": "A quarter is added to the pool on every taxed trade. It deepens the market and can't be withdrawn."
       }
     ],
     "callout": {
       "label": "Fixed forever",
-      "body": "1% on buys, 3% on sells. After BaseStonk's cut, FROSTY's share splits",
-      "accent": "equally between holders, auto-liquidity, the treasury and a disclosed team share",
+      "body": "1% on buys, 1% on sells. After BaseStonk's cut, FROSTY's share splits",
+      "accent": "half to holders, a quarter to auto-liquidity and a quarter to a disclosed team share",
       "bodyEnd": ". The rates and the split are set in the pool's contract at launch and can never change."
     },
     "cta": {

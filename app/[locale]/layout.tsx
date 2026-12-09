@@ -72,7 +72,7 @@ export async function generateMetadata({
     description: 'Build no-code AI agents that get paid per call with x402 on FrostyFi Agents, and create or invest in tokenized hedge funds on FrostyFi Hedge Funds. Both live on Base.',
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image-2026-12-09.png', // dated name: apps cache preview images by URL (founder 2026-12-09)
         width: 1200,
         height: 630,
         alt: 'FrostyFi Agents and FrostyFi Hedge Funds: AI agents and onchain hedge funds on Base',
@@ -87,7 +87,7 @@ export async function generateMetadata({
     creator: '@FrostyLabsAi',
     title: 'FrostyFi — AI agents and onchain hedge funds on Base',
     description: 'Build no-code AI agents that get paid per call with x402 on FrostyFi Agents, and create or invest in tokenized hedge funds on FrostyFi Hedge Funds. Both live on Base.',
-    images: ['/twitter-image.png'],
+    images: ['/twitter-image-2026-12-09.png'],
   },
 
   // Additional

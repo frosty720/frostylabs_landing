@@ -264,8 +264,8 @@
         "answer": "L'ERC-8004 est un standard Ethereum pour les « agents sans confiance » (trustless agents) : il donne à chaque agent une identité et une réputation on-chain portables via des registres publics, afin que les contreparties puissent vérifier qui elles paient et à qui elles font confiance. FrostyFi peut enregistrer votre agent sur le registre ERC-8004 en un clic, de sorte qu'il porte une identité vérifiable qui vit on-chain."
       },
       {
-        "question": "Existe-t-il un token $FROST ?",
-        "answer": "$FROST est le token de protocole de FrostyFi. Il n'est pas encore lancé — la TGE reste à déterminer — et rien sur FrostyFi ne l'exige aujourd'hui ; les abonnements sont de simples paiements en USDC sur Base. Lors de son lancement, $FROST est gagné par les clients payants (sans prévente ni pré-minage — offre bornée par des budgets de frappe publics on-chain), et vous pouvez le verrouiller dans une position soulbound PERMA pour gagner un rendement en USDC issu de la liquidité détenue par le protocole et d'une part des revenus du DAO. Aucun NFT ni achat de token n'est nécessaire pour utiliser FrostyFi dès maintenant."
+        "question": "Existe-t-il un token FROSTY ?",
+        "answer": "Oui. $FROSTY a été lancé sur BaseStonk le 9 décembre 2026, en paire avec l'USDC. Contrat sur Base : 0x31157e407B20EBF7e05AfCE5e31512DfA4094222. Chaque transaction paie une taxe de 1 %, et la moitié de la part de FROSTY est versée aux détenteurs en USDC. Rien sur FrostyFi ne l'exige ; les abonnements sont des paiements en USDC sur Base. Les conditions complètes sont dans la documentation."
       },
       {
         "question": "Comment démarrer ?",

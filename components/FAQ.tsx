@@ -115,7 +115,7 @@ export function FAQ() {
 													transition={{ duration: 0.28, ease: 'easeInOut' }}
 													className='overflow-hidden'
 												>
-													<p className='px-6 pb-5 text-sm text-slate-400 leading-relaxed'>
+													<p className='px-6 pb-5 text-sm text-slate-400 leading-relaxed wrap-break-word'>
 														{item.answer}
 													</p>
 												</motion.div>

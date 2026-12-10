@@ -52,7 +52,7 @@
       }
     },
     "tokenStrip": {
-      "text": "<strong>$FROSTY</strong>, que se lanza en BaseStonk, une ambas: recompras con los ingresos de cada plataforma, recompensas en USDC para los holders y pago de la investigación.",
+      "text": "<strong>$FROSTY</strong>, ya en BaseStonk, une ambas: recompras con los ingresos de cada plataforma, recompensas en USDC para los holders y pago de la investigación.",
       "link": "Ver el token"
     }
   },
@@ -526,7 +526,7 @@
         "label": "Siguiente",
         "title": "En desarrollo",
         "items": [
-          "$FROSTY se lanza en BaseStonk, emparejado con USDC. Nada en ninguna de las dos plataformas lo requiere",
+          "$FROSTY se lanzó en BaseStonk, emparejado con USDC. Nada en ninguna de las dos plataformas lo requiere",
           "Paga la investigación en FROSTY",
           "Un modelo experto en flujos de trabajo, ajustado para esbozar y depurar agentes a partir de una descripción en lenguaje natural",
           "Más integraciones y acciones on-chain, publicadas a un ritmo constante",
@@ -568,7 +568,7 @@
       {
         "tag": "Ambas plataformas · desde el lanzamiento",
         "title": "Recompras y quemas",
-        "body": "La tesorería gana con los swaps de los fondos, las bóvedas de rendimiento, las suscripciones y x402. Una parte compra FROSTY en el pool y lo quema."
+        "body": "La tesorería gana con los swaps de los fondos, las bóvedas de rendimiento, las suscripciones y x402. Cuando esos ingresos por comisiones superan $100 en un mes, la mitad de lo que pase de esa cifra compra FROSTY en el pool y lo quema."
       },
       {
         "tag": "Hedge Funds · tras el lanzamiento",

@@ -52,7 +52,7 @@
       }
     },
     "tokenStrip": {
-      "text": "<strong>$FROSTY</strong>, launching on BaseStonk, ties both together: buybacks from each platform's revenue, USDC rewards for holders, and payment for research.",
+      "text": "<strong>$FROSTY</strong>, live on BaseStonk, ties both together: buybacks from each platform's revenue, USDC rewards for holders, and payment for research.",
       "link": "See the token"
     }
   },
@@ -526,7 +526,7 @@
         "label": "Next",
         "title": "In the works",
         "items": [
-          "$FROSTY launches on BaseStonk, paired with USDC. Nothing on either platform requires it",
+          "$FROSTY launched on BaseStonk, paired with USDC. Nothing on either platform requires it",
           "Pay for research in FROSTY",
           "A workflow-expert model — fine-tuned to draft and debug agents from a plain-language description",
           "More integrations and on-chain actions, shipped on a steady cadence",
@@ -568,7 +568,7 @@
       {
         "tag": "Both platforms · from launch",
         "title": "Buybacks and burns",
-        "body": "The treasury earns from fund swaps, yield vaults, subscriptions and x402. Part of it buys FROSTY from the pool and burns it."
+        "body": "The treasury earns from fund swaps, yield vaults, subscriptions and x402. Once that fee income passes $100 in a month, half of everything above it buys FROSTY from the pool and burns it."
       },
       {
         "tag": "Hedge Funds · after launch",

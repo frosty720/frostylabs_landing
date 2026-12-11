@@ -568,6 +568,7 @@
       "burned": "FROSTY 총 소각량",
       "ofSupply": "공급량의 {percent}",
       "feesThisWeek": "이번 주 USDC 수수료",
+      "toBuyback": "그중 {usdc}(50%)를 바이백과 소각에 사용",
       "lastBuyback": "최근 바이백",
       "bought": "{usdc} → {frosty} FROSTY",
       "none": "아직 없음",

@@ -568,6 +568,7 @@
       "burned": "Total de FROSTY quemado",
       "ofSupply": "{percent} del suministro",
       "feesThisWeek": "Comisiones en USDC esta semana",
+      "toBuyback": "{usdc} (50%) se destina a recompra y quema",
       "lastBuyback": "Última recompra",
       "bought": "{usdc} → {frosty} FROSTY",
       "none": "Ninguna todavía",

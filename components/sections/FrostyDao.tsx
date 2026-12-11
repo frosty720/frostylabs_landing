@@ -80,7 +80,12 @@ function Buybacks({ live, buybacks }: { live: FrostyLive | null; buybacks: Frost
 						<>
 							<div>
 								<dt className='mono-label text-[#8a919e]'>{t('feesThisWeek')}</dt>
-								<dd className='mt-1 font-mono text-lg text-white tabular-nums'>{usd(buybacks.feesThisWeek)}</dd>
+								<dd className='mt-1 font-mono text-lg text-white tabular-nums'>
+									{usd(buybacks.feesThisWeek)}
+									<span className='mt-0.5 block font-sans text-xs text-[#8a919e]'>
+										{t('toBuyback', { usdc: usd(buybacks.feesThisWeek / 2) })}
+									</span>
+								</dd>
 							</div>
 							<div>
 								<dt className='mono-label text-[#8a919e]'>{t('lastBuyback')}</dt>

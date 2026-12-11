@@ -153,7 +153,7 @@ describe('FrostyDao', () => {
 		renderWithMessages(<FrostyDao live={BURNED} buybacks={BUYBACKS} />);
 		expect(statsOf(buybackCard())).toEqual([
 			['Total FROSTY burned', '12.94M1.29% of supply'],
-			['USDC fees this week', '$1.50'],
+			['USDC fees this week', '$1.50$0.75 (50%) goes to buy and burn'],
 			['Last buyback', '$2.20 → 520K FROSTY · Dec 14'],
 		]);
 		expect(within(buybackCard()).getByRole('link', { name: 'Buyback transaction on Basescan' })).toHaveAttribute(
@@ -201,6 +201,15 @@ describe('FrostyDao', () => {
 		expect(statsOf(buybackCard())).toEqual([]);
 		expect(within(buybackCard()).queryByRole('table')).toBeNull();
 		expect(within(buybackCard()).getByText(MESSAGES.en.frostyDao.buybacks.noData)).toBeInTheDocument();
+	});
+
+	// Founder 2026-12-11: say next to the fees that half of them buys FROSTY and burns it
+	it.each(LOCALES)("says in %s what half of this week's fees goes to", (locale) => {
+		renderWithMessages(<FrostyDao live={BURNED} buybacks={BUYBACKS} />, locale);
+		const { buybacks } = MESSAGES[locale].frostyDao;
+		const card = screen.getByRole('region', { name: buybacks.title });
+		const pattern = buybacks.toBuyback.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace('\\{usdc\\}', '.*0[.,]75.*');
+		expect(within(card).getByText(new RegExp(`^${pattern}$`))).toBeInTheDocument();
 	});
 
 	it.each(LOCALES)('labels the buyback block in %s', (locale) => {

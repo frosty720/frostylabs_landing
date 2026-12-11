@@ -176,6 +176,13 @@ describe('FrostyDao', () => {
 		]);
 	});
 
+	it('shows the buyback of a week still running instead of in progress', () => {
+		const running = { ...BUYBACKS, weeks: [{ weekStart: '2026-12-07', usdcFees: 4.47, buyback: BUYBACK, current: true }] };
+		renderWithMessages(<FrostyDao live={BURNED} buybacks={running} />);
+		const cells = within(buybackCard()).getAllByRole('cell').map((cell) => cell.textContent);
+		expect(cells).toEqual(['Dec 7\u2009–\u200913', '$4.47', '$2.20 → 520K FROSTY']);
+	});
+
 	it('says none yet before the first buyback', () => {
 		renderWithMessages(<FrostyDao live={BURNED} buybacks={{ ...BUYBACKS, lastBuyback: null }} />);
 		expect(statsOf(buybackCard())).toContainEqual(['Last buyback', 'None yet']);

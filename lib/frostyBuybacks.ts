@@ -2,7 +2,8 @@ import { unstable_cache } from 'next/cache';
 import { SITE } from '@/lib/site';
 
 // The weekly FROSTY buyback on the landing page (founder 2026-12-11): every week (Monday to Monday UTC), half of
-// the previous week's USDC fee income buys FROSTY from the pool and burns it; stock-token fees stay in the
+// the previous week's USDC fee income buys FROSTY from the pool and burns it, on the Friday after (founder
+// 2026-12-11: good news before the weekend); stock-token fees stay in the
 // treasury. Read live from Safe's public transaction API for the Treasury Safe, no key. Its limit is 5,000
 // requests per ~30 days per IP (x-ratelimit headers, 2026-12-11), so finished days are fetched once and kept;
 // only today and the outgoing list refresh, once an hour (founder 2026-12-11). Any failure gives null and the
@@ -127,8 +128,8 @@ export function isFinalDay(day: string, now: Date): boolean {
 
 /**
  * Week rows, newest first: a buyback run during week N+1 fills week N's row. The first week (2026-12-07) also counts
- * buybacks run during it: the founder ran the first one early, on 2026-12-11, for that week so far, and Monday's
- * top-up adds to it (founder 2026-12-11).
+ * buybacks run during it: the founder ran the first one early, on 2026-12-11, for that week so far, and the Friday
+ * 2026-12-18 top-up adds to it (founder 2026-12-11).
  */
 export function summarize(now: Date, incomingByDay: Record<string, SafeTransfer[]>, outgoing: SafeTransfer[]): FrostyBuybacks {
 	const current = weekStartOf(now).getTime();

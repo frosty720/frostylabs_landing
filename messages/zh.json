@@ -576,7 +576,7 @@
       "colFees": "USDC 手续费",
       "colBought": "买入并销毁",
       "thisWeek": "进行中",
-      "due": "待执行",
+      "due": "周五回购",
       "tx": "在 Basescan 查看回购交易",
       "note": "每周，上一周 USDC 手续费收入的一半用于买入 FROSTY 并销毁。以股票代币支付的手续费留在金库。",
       "source": "手续费和回购数据来自 Treasury Safe 的公开记录，每小时更新。",

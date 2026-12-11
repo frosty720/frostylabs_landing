@@ -130,8 +130,7 @@ describe('FrostyDao', () => {
 		expect(container.textContent).not.toMatch(/Launching on|coming at launch/);
 	});
 
-	// Burned total from BaseStonk on 2026-12-11; this week's fees made up. The first buyback runs
-	// Monday 2026-12-14, so the buyback here is made up too.
+	// Burned total from BaseStonk on 2026-12-11; this week's fees and the buyback here are made up.
 	const BUYBACK = { tx: `0x${'b0'.repeat(32)}`, executedAt: '2026-12-14T10:00:00Z', usdcSpent: 2.2, frostyBurned: 520_000 };
 	const BUYBACKS: FrostyBuybacks = {
 		weeks: [
@@ -171,7 +170,7 @@ describe('FrostyDao', () => {
 		// ICU puts thin spaces around the dash of a date range
 		expect(rows.filter((cells) => cells.length > 0)).toEqual([
 			['Dec 21\u2009–\u200927', '$1.50', 'In progress'],
-			['Dec 14\u2009–\u200920', '$3.05', 'Due'],
+			['Dec 14\u2009–\u200920', '$3.05', 'Buys Friday'],
 			['Dec 7\u2009–\u200913', '$4.41', '$2.20 → 520K FROSTY'],
 		]);
 	});

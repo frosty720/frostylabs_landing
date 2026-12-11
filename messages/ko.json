@@ -576,7 +576,7 @@
       "colFees": "USDC 수수료",
       "colBought": "구매 후 소각",
       "thisWeek": "진행 중",
-      "due": "실행 대기",
+      "due": "금요일 바이백",
       "tx": "Basescan의 바이백 거래",
       "note": "매주, 지난주에 USDC로 받은 수수료 수익의 절반으로 FROSTY를 사서 소각합니다. 주식 토큰으로 받은 수수료는 트레저리에 남습니다.",
       "source": "수수료와 바이백은 Treasury Safe의 공개 기록에서 가져오며 1시간마다 갱신됩니다.",

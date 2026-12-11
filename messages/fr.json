@@ -576,7 +576,7 @@
       "colFees": "Frais en USDC",
       "colBought": "Acheté et brûlé",
       "thisWeek": "En cours",
-      "due": "En attente",
+      "due": "Rachat vendredi",
       "tx": "Transaction de rachat sur Basescan",
       "note": "Chaque semaine, la moitié des revenus de frais en USDC de la semaine précédente achète du FROSTY et le brûle. Les frais payés en jetons d'actions restent dans la trésorerie.",
       "source": "Frais et rachats tirés du registre public de la Treasury Safe, mis à jour toutes les heures.",

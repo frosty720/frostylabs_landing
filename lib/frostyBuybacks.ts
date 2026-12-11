@@ -125,21 +125,26 @@ export function isFinalDay(day: string, now: Date): boolean {
 	return dayStart(day) + DAY_MS + FINAL_AFTER_MS <= now.getTime();
 }
 
-/** Week rows, newest first: a buyback run during week N+1 fills week N's row. */
+/**
+ * Week rows, newest first: a buyback run during week N+1 fills week N's row. The first week (2026-12-07) also counts
+ * buybacks run during it: the founder ran the first one early, on 2026-12-11, for that week so far, and Monday's
+ * top-up adds to it (founder 2026-12-11).
+ */
 export function summarize(now: Date, incomingByDay: Record<string, SafeTransfer[]>, outgoing: SafeTransfer[]): FrostyBuybacks {
 	const current = weekStartOf(now).getTime();
 	const buybacks = findBuybacks(outgoing);
 	const weeks: BuybackWeek[] = [];
 	for (let start = current; start >= oldestWeek(now); start -= 7 * DAY_MS) {
 		const incoming = Array.from({ length: 7 }, (_, i) => incomingByDay[ymd(new Date(start + i * DAY_MS))] ?? []).flat();
-		const paidNextWeek = buybacks.filter((b) => {
+		const from = start === dayStart(RULE_START) ? start : start + 7 * DAY_MS;
+		const paidFor = buybacks.filter((b) => {
 			const at = Date.parse(b.executedAt);
-			return at >= start + 7 * DAY_MS && at < start + 14 * DAY_MS;
+			return at >= from && at < start + 14 * DAY_MS;
 		});
 		weeks.push({
 			weekStart: ymd(new Date(start)),
 			usdcFees: usdcFeeIncome(incoming),
-			buyback: start === current ? null : combine(paidNextWeek),
+			buyback: combine(paidFor),
 			current: start === current,
 		});
 	}

@@ -118,7 +118,7 @@ function Buybacks({ live, buybacks }: { live: FrostyLive | null; buybacks: Frost
 									<td className='py-2 pr-4 text-[#b1b7c3]'>{week(row.weekStart)}</td>
 									<td className='py-2 pr-4 text-right font-mono text-white tabular-nums'>{usd(row.usdcFees)}</td>
 									<td className='py-2 text-right font-mono text-white tabular-nums'>
-										{row.current ? t('thisWeek') : row.buyback ? bought(row.buyback) : t('due')}
+										{row.buyback ? bought(row.buyback) : row.current ? t('thisWeek') : t('due')}
 									</td>
 								</tr>
 							))}

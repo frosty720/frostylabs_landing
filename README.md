@@ -62,6 +62,8 @@ Create a `.env.local` file in the root directory:
 ```env
 NEXT_PUBLIC_THIRDWEB_CLIENT_ID=your_thirdweb_client_id
 THIRDWEB_SECRET_KEY=your_thirdweb_secret_key
+# Optional: Safe API key (developer.safe.global) for the FROSTY buybacks block; without it Safe's keyless limit applies
+SAFE_API_KEY=your_safe_api_key
 ```
 
 ### 4. Run the development server

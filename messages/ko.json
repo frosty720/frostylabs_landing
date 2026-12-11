@@ -563,12 +563,30 @@
       "source": "시장 데이터는 BaseStonk에서 가져오며 1분마다 갱신됩니다. 두 플랫폼 모두 쓰는 데 필요한 것은 없습니다.",
       "noData": "지금은 시장 데이터를 불러올 수 없습니다. 두 플랫폼 모두 쓰는 데 필요한 것은 없습니다."
     },
+    "buybacks": {
+      "title": "바이백과 소각",
+      "burned": "FROSTY 총 소각량",
+      "ofSupply": "공급량의 {percent}",
+      "feesThisWeek": "이번 주 USDC 수수료",
+      "lastBuyback": "최근 바이백",
+      "bought": "{usdc} → {frosty} FROSTY",
+      "none": "아직 없음",
+      "colWeek": "주 (UTC)",
+      "colFees": "USDC 수수료",
+      "colBought": "구매 후 소각",
+      "thisWeek": "진행 중",
+      "due": "실행 대기",
+      "tx": "Basescan의 바이백 거래",
+      "note": "매주, 지난주에 USDC로 받은 수수료 수익의 절반으로 FROSTY를 사서 소각합니다. 주식 토큰으로 받은 수수료는 트레저리에 남습니다.",
+      "source": "수수료와 바이백은 Treasury Safe의 공개 기록에서 가져오며 1시간마다 갱신됩니다.",
+      "noData": "지금은 트레저리 데이터를 불러올 수 없습니다."
+    },
     "usesTitle": "FROSTY가 쓰이는 곳",
     "uses": [
       {
         "tag": "두 플랫폼 · 출시부터",
         "title": "바이백과 소각",
-        "body": "트레저리는 펀드 스왑, 수익 볼트, 구독, x402에서 수익을 얻습니다. 이 수수료 수익이 한 달에 $100를 넘으면, 넘는 금액의 절반으로 풀에서 FROSTY를 사서 소각합니다."
+        "body": "트레저리는 펀드 스왑, 수익 볼트, 구독, x402에서 수익을 얻습니다. 매주, 지난주에 USDC로 받은 수수료 수익의 절반으로 풀에서 FROSTY를 사서 소각합니다."
       },
       {
         "tag": "Hedge Funds · 출시 후",

@@ -13,10 +13,11 @@ import { Roadmap } from '@/components/sections/Roadmap';
 import { Pricing } from '@/components/Pricing';
 import { FAQ } from '@/components/FAQ';
 import { Footer } from '@/components/Footer';
+import { getFrostyBuybacks } from '@/lib/frostyBuybacks';
 import { getFrostyLive } from '@/lib/frostyLive';
 
 export default async function Home() {
-	const frostyLive = await getFrostyLive();
+	const [frostyLive, frostyBuybacks] = await Promise.all([getFrostyLive(), getFrostyBuybacks()]);
 	return (
 		<main className='min-h-screen bg-[#0a0b0d] text-[#ffffff]'>
 			<Navigation />
@@ -29,7 +30,7 @@ export default async function Home() {
 			<Capabilities />
 			<Web3Native />
 			<HedgeFunds />
-			<FrostyDao live={frostyLive} />
+			<FrostyDao live={frostyLive} buybacks={frostyBuybacks} />
 			<Roadmap />
 			<Pricing />
 			<FAQ />

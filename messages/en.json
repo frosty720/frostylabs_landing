@@ -563,12 +563,30 @@
       "source": "Market data from BaseStonk, refreshed every minute. Nothing is required to use either platform.",
       "noData": "Market data is unavailable right now. Nothing is required to use either platform."
     },
+    "buybacks": {
+      "title": "Buybacks and burns",
+      "burned": "Total FROSTY burned",
+      "ofSupply": "{percent} of supply",
+      "feesThisWeek": "USDC fees this week",
+      "lastBuyback": "Last buyback",
+      "bought": "{usdc} → {frosty} FROSTY",
+      "none": "None yet",
+      "colWeek": "Week (UTC)",
+      "colFees": "USDC fees",
+      "colBought": "Bought and burned",
+      "thisWeek": "In progress",
+      "due": "Due",
+      "tx": "Buyback transaction on Basescan",
+      "note": "Every week, half of the previous week's USDC fee income buys FROSTY and burns it. Fees paid in stock tokens stay in the treasury.",
+      "source": "Fees and buybacks from the Treasury Safe's public record, refreshed every hour.",
+      "noData": "Treasury data is unavailable right now."
+    },
     "usesTitle": "Where FROSTY is used",
     "uses": [
       {
         "tag": "Both platforms · from launch",
         "title": "Buybacks and burns",
-        "body": "The treasury earns from fund swaps, yield vaults, subscriptions and x402. Once that fee income passes $100 in a month, half of everything above it buys FROSTY from the pool and burns it."
+        "body": "The treasury earns from fund swaps, yield vaults, subscriptions and x402. Every week, half of the previous week's USDC fee income buys FROSTY from the pool and burns it."
       },
       {
         "tag": "Hedge Funds · after launch",

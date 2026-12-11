@@ -568,6 +568,7 @@
       "burned": "Total de FROSTY brûlés",
       "ofSupply": "{percent} de l'offre",
       "feesThisWeek": "Frais en USDC cette semaine",
+      "toBuyback": "{usdc} (50 %) va au rachat et au brûlage",
       "lastBuyback": "Dernier rachat",
       "bought": "{usdc} → {frosty} FROSTY",
       "none": "Aucun pour l'instant",

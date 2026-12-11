@@ -568,6 +568,7 @@
       "burned": "FROSTY 累计销毁",
       "ofSupply": "占供应量 {percent}",
       "feesThisWeek": "本周 USDC 手续费",
+      "toBuyback": "其中 {usdc}（50%）用于回购并销毁",
       "lastBuyback": "最近一次回购",
       "bought": "{usdc} → {frosty} FROSTY",
       "none": "暂无",

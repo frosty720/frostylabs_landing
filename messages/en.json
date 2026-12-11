@@ -568,6 +568,7 @@
       "burned": "Total FROSTY burned",
       "ofSupply": "{percent} of supply",
       "feesThisWeek": "USDC fees this week",
+      "toBuyback": "{usdc} (50%) goes to buy and burn",
       "lastBuyback": "Last buyback",
       "bought": "{usdc} → {frosty} FROSTY",
       "none": "None yet",

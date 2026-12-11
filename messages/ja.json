@@ -568,6 +568,7 @@
       "burned": "FROSTY の累計バーン量",
       "ofSupply": "供給量の {percent}",
       "feesThisWeek": "今週の USDC 手数料",
+      "toBuyback": "うち {usdc}（50%）を買い戻しとバーンに使用",
       "lastBuyback": "直近の買い戻し",
       "bought": "{usdc} → {frosty} FROSTY",
       "none": "まだありません",

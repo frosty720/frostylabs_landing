@@ -576,7 +576,7 @@
       "colFees": "Comisiones en USDC",
       "colBought": "Comprado y quemado",
       "thisWeek": "En curso",
-      "due": "Pendiente",
+      "due": "Se compra el viernes",
       "tx": "Transacción de recompra en Basescan",
       "note": "Cada semana, la mitad de los ingresos por comisiones en USDC de la semana anterior compra FROSTY y lo quema. Las comisiones pagadas en tokens de acciones se quedan en la tesorería.",
       "source": "Comisiones y recompras según el registro público de la Treasury Safe, actualizado cada hora.",

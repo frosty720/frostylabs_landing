@@ -576,7 +576,7 @@
       "colFees": "USDC fees",
       "colBought": "Bought and burned",
       "thisWeek": "In progress",
-      "due": "Due",
+      "due": "Buys Friday",
       "tx": "Buyback transaction on Basescan",
       "note": "Every week, half of the previous week's USDC fee income buys FROSTY and burns it. Fees paid in stock tokens stay in the treasury.",
       "source": "Fees and buybacks from the Treasury Safe's public record, refreshed every hour.",

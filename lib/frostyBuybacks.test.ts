@@ -204,8 +204,8 @@ describe('summarize', () => {
 		]);
 	});
 
-	// Founder 2026-12-11: the first buyback ran early, on 2026-12-11, for the week of 2026-12-07 so far; Monday's
-	// top-up covers the rest of that week. So the first week also counts buybacks run during it.
+	// Founder 2026-12-11: the first buyback ran early, on 2026-12-11, for the week of 2026-12-07 so far; the Friday
+	// 2026-12-18 top-up covers the rest of that week. So the first week also counts buybacks run during it.
 	it('counts a buyback run during the first week for that week, shown while the week runs', () => {
 		const first = buybackRun('0xf1', '2026-12-11T15:00:00Z', '2229760', '519284000000000000000000');
 		const summary = summarize(new Date('2026-12-11T18:00:00Z'), { '2026-12-11': [ANT_VAULT_USDC_FEE] }, first);
@@ -219,11 +219,11 @@ describe('summarize', () => {
 		]);
 	});
 
-	it("adds the first week's early buyback and its Monday top-up together", () => {
+	it("adds the first week's early buyback and its Friday top-up together", () => {
 		const first = buybackRun('0xf1', '2026-12-11T15:00:00Z', '2229760', '519284000000000000000000');
-		const topUp = buybackRun('0xf2', '2026-12-14T10:00:00Z', '1000000', '200000000000000000000000');
-		const week = summarize(new Date('2026-12-15T09:00:00Z'), {}, [...first, ...topUp]).weeks[1];
-		expect(week.buyback).toEqual({ tx: '0xf2', executedAt: '2026-12-14T10:00:00Z', usdcSpent: 3.22976, frostyBurned: 719_284 });
+		const topUp = buybackRun('0xf2', '2026-12-18T16:00:00Z', '1000000', '200000000000000000000000');
+		const week = summarize(new Date('2026-12-19T09:00:00Z'), {}, [...first, ...topUp]).weeks[1];
+		expect(week.buyback).toEqual({ tx: '0xf2', executedAt: '2026-12-18T16:00:00Z', usdcSpent: 3.22976, frostyBurned: 719_284 });
 	});
 
 	it('shows the latest four weeks only', () => {

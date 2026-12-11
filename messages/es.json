@@ -563,12 +563,30 @@
       "source": "Datos de mercado de BaseStonk, actualizados cada minuto. No necesitas nada para usar ninguna de las dos plataformas.",
       "noData": "Los datos de mercado no están disponibles ahora. No necesitas nada para usar ninguna de las dos plataformas."
     },
+    "buybacks": {
+      "title": "Recompras y quemas",
+      "burned": "Total de FROSTY quemado",
+      "ofSupply": "{percent} del suministro",
+      "feesThisWeek": "Comisiones en USDC esta semana",
+      "lastBuyback": "Última recompra",
+      "bought": "{usdc} → {frosty} FROSTY",
+      "none": "Ninguna todavía",
+      "colWeek": "Semana (UTC)",
+      "colFees": "Comisiones en USDC",
+      "colBought": "Comprado y quemado",
+      "thisWeek": "En curso",
+      "due": "Pendiente",
+      "tx": "Transacción de recompra en Basescan",
+      "note": "Cada semana, la mitad de los ingresos por comisiones en USDC de la semana anterior compra FROSTY y lo quema. Las comisiones pagadas en tokens de acciones se quedan en la tesorería.",
+      "source": "Comisiones y recompras según el registro público de la Treasury Safe, actualizado cada hora.",
+      "noData": "Los datos de la tesorería no están disponibles ahora."
+    },
     "usesTitle": "Dónde se usa FROSTY",
     "uses": [
       {
         "tag": "Ambas plataformas · desde el lanzamiento",
         "title": "Recompras y quemas",
-        "body": "La tesorería gana con los swaps de los fondos, las bóvedas de rendimiento, las suscripciones y x402. Cuando esos ingresos por comisiones superan $100 en un mes, la mitad de lo que pase de esa cifra compra FROSTY en el pool y lo quema."
+        "body": "La tesorería gana con los swaps de los fondos, las bóvedas de rendimiento, las suscripciones y x402. Cada semana, la mitad de los ingresos por comisiones en USDC de la semana anterior compra FROSTY en el pool y lo quema."
       },
       {
         "tag": "Hedge Funds · tras el lanzamiento",

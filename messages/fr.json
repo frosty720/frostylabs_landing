@@ -563,12 +563,30 @@
       "source": "Données de marché de BaseStonk, actualisées chaque minute. Rien n'est requis pour utiliser l'une ou l'autre plateforme.",
       "noData": "Les données de marché sont indisponibles pour le moment. Rien n'est requis pour utiliser l'une ou l'autre plateforme."
     },
+    "buybacks": {
+      "title": "Rachats et brûlages",
+      "burned": "Total de FROSTY brûlés",
+      "ofSupply": "{percent} de l'offre",
+      "feesThisWeek": "Frais en USDC cette semaine",
+      "lastBuyback": "Dernier rachat",
+      "bought": "{usdc} → {frosty} FROSTY",
+      "none": "Aucun pour l'instant",
+      "colWeek": "Semaine (UTC)",
+      "colFees": "Frais en USDC",
+      "colBought": "Acheté et brûlé",
+      "thisWeek": "En cours",
+      "due": "En attente",
+      "tx": "Transaction de rachat sur Basescan",
+      "note": "Chaque semaine, la moitié des revenus de frais en USDC de la semaine précédente achète du FROSTY et le brûle. Les frais payés en jetons d'actions restent dans la trésorerie.",
+      "source": "Frais et rachats tirés du registre public de la Treasury Safe, mis à jour toutes les heures.",
+      "noData": "Les données de la trésorerie sont indisponibles pour le moment."
+    },
     "usesTitle": "Où FROSTY est utilisé",
     "uses": [
       {
         "tag": "Les deux plateformes · dès le lancement",
         "title": "Rachats et burns",
-        "body": "La trésorerie gagne sur les swaps des fonds, les coffres de rendement, les abonnements et x402. Dès que ces revenus de frais dépassent $100 sur un mois, la moitié de ce qui dépasse achète du FROSTY dans le pool et le brûle."
+        "body": "La trésorerie gagne sur les swaps des fonds, les coffres de rendement, les abonnements et x402. Chaque semaine, la moitié des revenus de frais en USDC de la semaine précédente achète du FROSTY dans le pool et le brûle."
       },
       {
         "tag": "Hedge Funds · après le lancement",

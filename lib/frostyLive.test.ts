@@ -28,7 +28,20 @@ describe('parseFrostyLive', () => {
 			marketcapUsd: 3126.970867344861,
 			holders: 3,
 			volume24hUsd: 53.370237,
+			burnedFrosty: null,
 		});
+	});
+
+	// BaseStonk's `burnedTotal` on 2026-12-11 (wei), equal to FROSTY balanceOf(0x…dEaD) on chain
+	it('reads the burned total in whole FROSTY', () => {
+		const live = parseFrostyLive(withToken({ burnedTotal: '12941344251682746213182458' }));
+		expect(live?.burnedFrosty).toBeCloseTo(12_941_344.25, 2);
+	});
+
+	it.each([undefined, 'abc', '-5', 12.5, ''])('keeps the live row when the burned total is %s', (burnedTotal) => {
+		const live = parseFrostyLive(withToken({ burnedTotal }));
+		expect(live).not.toBeNull();
+		expect(live?.burnedFrosty).toBeNull();
 	});
 
 	it('refuses a record for another token', () => {

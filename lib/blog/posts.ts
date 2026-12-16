@@ -4,6 +4,7 @@ import { AgentIdentityPortability } from './content/agent-identity-portability';
 import { Erc8004SilentFailures } from './content/erc8004-silent-failures';
 import { WhatIsErc8004 } from './content/what-is-erc8004';
 import { AgentThatEarns } from './content/agent-that-earns';
+import { YieldVaultsExplained } from './content/yield-vaults-explained';
 
 export interface BlogPost {
 	slug: string;
@@ -21,6 +22,19 @@ export interface BlogPost {
 }
 
 export const posts: BlogPost[] = [
+	{
+		slug: 'yield-vaults-explained',
+		title: 'How FrostyFi yield vaults work, and how to hedge them',
+		description:
+			'Where the yield on tokenized-stock vaults comes from, how the keeper keeps each range on the price, what the one-click setup sends, and three ways to hedge: hedge now, trailing protect and the delta-neutral autopilot.',
+		date: '2026-12-16',
+		author: 'frostydev',
+		authorHandle: '@frosty_onchain',
+		tags: ['Yield', 'Explainer', 'Tokenized stocks', 'Hedging', 'Base'],
+		readingTime: '8 min read',
+		image: '/blog/og/yield-vaults-explained.png',
+		Body: YieldVaultsExplained,
+	},
 	{
 		slug: 'what-is-erc-8004',
 		title: 'What is ERC-8004?',

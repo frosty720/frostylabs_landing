@@ -15,7 +15,6 @@ The official landing page for [FrostyLabs.ai](https://frostylabs.ai) - Build AI-
 
 - 🎨 **Modern Design** - Sleek dark theme with glassmorphism and animations
 - 🌍 **Internationalization** - Multi-language support (EN, ES, FR, ZH) via next-intl
-- 🔐 **Web3 Wallet Connect** - ThirdWeb integration for seamless wallet connection
 - 📱 **Fully Responsive** - Mobile-first design with Tailwind CSS
 - ⚡ **Optimized Performance** - Server-side rendering with Next.js App Router
 - 🎬 **Video Demos** - Embedded workflow demonstrations
@@ -30,7 +29,6 @@ The official landing page for [FrostyLabs.ai](https://frostylabs.ai) - Build AI-
 - **UI Components:** Radix UI, shadcn/ui
 - **Animations:** Framer Motion
 - **Internationalization:** next-intl
-- **Web3:** ThirdWeb SDK 5.105.16
 - **Icons:** Lucide React
 - **Forms:** Google Forms integration
 
@@ -60,8 +58,6 @@ pnpm install
 Create a `.env.local` file in the root directory:
 
 ```env
-NEXT_PUBLIC_THIRDWEB_CLIENT_ID=your_thirdweb_client_id
-THIRDWEB_SECRET_KEY=your_thirdweb_secret_key
 # Optional: Safe API key (developer.safe.global) for the FROSTY buybacks block; without it Safe's keyless limit applies
 SAFE_API_KEY=your_safe_api_key
 ```
@@ -98,7 +94,6 @@ frostylabs_landing_v2/
 │   └── VideoDemo.tsx     # Video demonstration
 ├── i18n/                 # Internationalization config
 ├── lib/                  # Utility functions
-│   └── thirdweb.ts      # ThirdWeb client setup
 ├── public/              # Static assets
 │   └── resources/       # Images, videos, logos
 ├── messages/            # Translation files (en, es, fr, zh)

@@ -41,6 +41,7 @@ const MAX_RETRIES = 3;
 // spend the quota during an outage: after a failed read, Safe is not asked for 15 minutes (review 2026-12-11)
 const PAUSE_MS = 15 * 60_000;
 const DAY_MS = 86_400_000;
+const FRIDAY = 5;
 const FINAL_AFTER_MS = 2 * 3_600_000;
 
 export type SafeTransfer = {
@@ -53,7 +54,10 @@ export type SafeTransfer = {
 };
 
 export type Buyback = { tx: string; executedAt: string; usdcSpent: number; frostyBurned: number };
-/** A week from `weekStart` to `weekEnd` (ISO times): closed by its buyback, or still running (no buyback) up to now. */
+/**
+ * A week from `weekStart` to `weekEnd` (ISO times): closed by its buyback, or still running (no buyback), when `weekEnd`
+ * is the UTC day its Friday buyback is due, so the row shows that it takes in that Friday's fees (founder 2026-12-17).
+ */
 export type BuybackWeek = { weekStart: string; weekEnd: string; usdcFees: number; buyback: Buyback | null };
 export type FrostyBuybacks = { weeks: BuybackWeek[]; feesThisWeek: number; lastBuyback: Buyback | null };
 
@@ -130,6 +134,13 @@ export function weeksOf(now: Date, buybacks: Buyback[]): Week[] {
 	return weeks.slice(0, WEEKS_SHOWN);
 }
 
+/** The UTC day (00:00) a running week's buyback is due: the first Friday from today on, after the day the week started. */
+export function dueFriday(weekStart: number, now: Date): number {
+	let day = Math.max(dayStart(ymd(now)), dayStart(ymd(new Date(weekStart))) + DAY_MS);
+	while (new Date(day).getUTCDay() !== FRIDAY) day += DAY_MS;
+	return day;
+}
+
 /** The UTC days to read: from the day `from` falls on to today. */
 export function dayKeys(from: number, now: Date): string[] {
 	const days: string[] = [];
@@ -148,7 +159,7 @@ export function summarize(now: Date, incomingByDay: Record<string, SafeTransfer[
 	const incoming = Object.values(incomingByDay).flat();
 	const weeks = weeksOf(now, buybacks).map(({ start, end, buyback }) => ({
 		weekStart: new Date(start).toISOString(),
-		weekEnd: new Date(end).toISOString(),
+		weekEnd: new Date(buyback ? end : dueFriday(start, now)).toISOString(),
 		usdcFees: usdcFeeIncome(
 			incoming.filter((t) => {
 				const at = Date.parse(t.executionDate);

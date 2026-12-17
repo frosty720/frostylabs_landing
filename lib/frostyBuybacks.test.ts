@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
 	dayKeys,
+	dueFriday,
 	fetchSafeTransfers,
 	findBuybacks,
 	getFrostyBuybacks,
@@ -172,7 +173,7 @@ describe('summarize', () => {
 	it('shows the first week so far with no buyback yet', () => {
 		const summary = summarize(new Date('2026-12-11T16:00:00Z'), { '2026-12-11': [ANT_VAULT_USDC_FEE, SIGNER_DEPOSIT] }, [GMEC_OUT]);
 		expect(summary.weeks).toEqual([
-			{ weekStart: '2026-12-07T00:00:00.000Z', weekEnd: '2026-12-11T16:00:00.000Z', usdcFees: 0.019064, buyback: null },
+			{ weekStart: '2026-12-07T00:00:00.000Z', weekEnd: '2026-12-11T00:00:00.000Z', usdcFees: 0.019064, buyback: null },
 		]);
 		expect(summary.feesThisWeek).toBeCloseTo(0.019064, 6);
 		expect(summary.lastBuyback).toBeNull();
@@ -186,7 +187,7 @@ describe('summarize', () => {
 			[GMEC_OUT, FIRST_BUYBACK_USDC, FIRST_BUYBACK_BURN],
 		);
 		expect(summary.weeks).toEqual([
-			{ weekStart: '2026-12-11T18:20:21.000Z', weekEnd: '2026-12-17T12:00:00.000Z', usdcFees: 3.007884, buyback: null },
+			{ weekStart: '2026-12-11T18:20:21.000Z', weekEnd: '2026-12-18T00:00:00.000Z', usdcFees: 3.007884, buyback: null },
 			{ weekStart: '2026-12-07T00:00:00.000Z', weekEnd: '2026-12-11T18:20:21.000Z', usdcFees: 0.019064, buyback: FIRST_BUYBACK },
 		]);
 		expect(summary.feesThisWeek).toBeCloseTo(3.007884, 6);
@@ -210,7 +211,7 @@ describe('summarize', () => {
 			...second,
 		]);
 		expect(summary.weeks).toEqual([
-			{ weekStart: '2026-12-18T16:00:00.000Z', weekEnd: '2026-12-19T09:00:00.000Z', usdcFees: 0, buyback: null },
+			{ weekStart: '2026-12-18T16:00:00.000Z', weekEnd: '2026-12-25T00:00:00.000Z', usdcFees: 0, buyback: null },
 			{
 				weekStart: '2026-12-11T18:20:21.000Z',
 				weekEnd: '2026-12-18T16:00:00.000Z',
@@ -222,12 +223,33 @@ describe('summarize', () => {
 		expect(summary.lastBuyback?.tx).toBe('0xe2');
 	});
 
-	it('keeps the week running past a Friday without a buyback', () => {
+	it('keeps the week running past a Friday without a buyback, due the next Friday', () => {
 		const summary = summarize(new Date('2026-12-21T09:00:00Z'), {}, [FIRST_BUYBACK_USDC, FIRST_BUYBACK_BURN]);
 		expect(summary.weeks.map((w) => [w.weekStart, w.weekEnd, w.buyback?.tx ?? null])).toEqual([
-			['2026-12-11T18:20:21.000Z', '2026-12-21T09:00:00.000Z', null],
+			['2026-12-11T18:20:21.000Z', '2026-12-25T00:00:00.000Z', null],
 			['2026-12-07T00:00:00.000Z', '2026-12-11T18:20:21.000Z', FIRST_BUYBACK_TX],
 		]);
+	});
+});
+
+// Founder 2026-12-17: the running week shows the Friday its buyback is due, so it is clear it takes in that Friday's fees
+describe('dueFriday', () => {
+	const due = (weekStart: string, now: string) => new Date(dueFriday(Date.parse(weekStart), new Date(now))).toISOString().slice(0, 10);
+
+	it('gives the coming Friday during the week', () => {
+		expect(due('2026-12-11T18:20:21Z', '2026-12-17T12:00:00Z')).toBe('2026-12-18');
+	});
+
+	it('gives today on a Friday before the buyback', () => {
+		expect(due('2026-12-11T18:20:21Z', '2026-12-18T20:00:00Z')).toBe('2026-12-18');
+	});
+
+	it("gives next week's Friday once a Friday buyback ran", () => {
+		expect(due('2026-12-18T21:00:00Z', '2026-12-18T22:00:00Z')).toBe('2026-12-25');
+	});
+
+	it('gives the next Friday when a buyback ran after midnight UTC on Saturday', () => {
+		expect(due('2026-12-19T00:30:00Z', '2026-12-19T01:00:00Z')).toBe('2026-12-25');
 	});
 });
 

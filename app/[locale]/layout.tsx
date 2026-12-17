@@ -8,7 +8,6 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import Script from "next/script";
-import { ThirdwebProvider } from "thirdweb/react";
 import { SITE } from "@/lib/site";
 import { LenisProvider } from "@/lib/scroll/lenis-provider";
 import { MotionConfigProvider } from "@/components/layouts/motion-config-provider";
@@ -231,19 +230,17 @@ export default async function RootLayout({
       </head>
       <body className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} antialiased`}>
         <NextIntlClientProvider messages={messages}>
-          <ThirdwebProvider>
-            <ThemeProvider
-              attribute="class"
-              defaultTheme="dark"
-              enableSystem
-              disableTransitionOnChange
-            >
-              <MotionConfigProvider>
-                <LenisProvider>{children}</LenisProvider>
-              </MotionConfigProvider>
-              <Toaster />
-            </ThemeProvider>
-          </ThirdwebProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            <MotionConfigProvider>
+              <LenisProvider>{children}</LenisProvider>
+            </MotionConfigProvider>
+            <Toaster />
+          </ThemeProvider>
         </NextIntlClientProvider>
       </body>
     </html>

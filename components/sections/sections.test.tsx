@@ -134,7 +134,7 @@ describe('FrostyDao', () => {
 	const BUYBACK = { tx: `0x${'b0'.repeat(32)}`, executedAt: '2026-12-14T10:00:00Z', usdcSpent: 2.2, frostyBurned: 520_000 };
 	const BUYBACKS: FrostyBuybacks = {
 		weeks: [
-			{ weekStart: '2026-12-14T10:00:00.000Z', weekEnd: '2026-12-17T12:00:00.000Z', usdcFees: 1.5, buyback: null },
+			{ weekStart: '2026-12-14T10:00:00.000Z', weekEnd: '2026-12-18T00:00:00.000Z', usdcFees: 1.5, buyback: null },
 			{ weekStart: '2026-12-07T00:00:00.000Z', weekEnd: '2026-12-14T10:00:00.000Z', usdcFees: 4.41, buyback: BUYBACK },
 		],
 		feesThisWeek: 1.5,
@@ -168,7 +168,7 @@ describe('FrostyDao', () => {
 			.map((row) => within(row).queryAllByRole('cell').map((cell) => cell.textContent));
 		// ICU puts thin spaces around the dash of a date range
 		expect(rows.filter((cells) => cells.length > 0)).toEqual([
-			['Dec 14\u2009–\u200917', '$1.50', 'In progress'],
+			['Dec 14\u2009–\u200918', '$1.50', 'In progress'],
 			['Dec 7\u2009–\u200914', '$4.41', '$2.20 → 520K FROSTY'],
 		]);
 	});

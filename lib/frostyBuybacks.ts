@@ -1,9 +1,10 @@
 import { unstable_cache } from 'next/cache';
 import { SITE } from '@/lib/site';
 
-// The weekly FROSTY buyback on the landing page (founder 2026-12-11): every week (Monday to Monday UTC), half of
-// the previous week's USDC fee income buys FROSTY from the pool and burns it, on the Friday after (founder
-// 2026-12-11: good news before the weekend); stock-token fees stay in the
+// The weekly FROSTY buyback on the landing page (founder 2026-12-11): every Friday (founder 2026-12-11: good news
+// before the weekend), half of the USDC fee income since the last buyback buys FROSTY from the pool and burns it, so
+// a week ends at its buyback and the fees after it count for the next week (founder 2026-12-17: Monday-to-Monday
+// weeks showed fees the buyback had not covered); stock-token fees stay in the
 // treasury. Read live from Safe's public transaction API for the Treasury Safe, no key. Its limit is 5,000
 // requests per ~30 days per IP (x-ratelimit headers, 2026-12-11), so finished days are fetched once and kept;
 // only today and the outgoing list refresh, once an hour (founder 2026-12-11). Any failure gives null and the
@@ -52,7 +53,8 @@ export type SafeTransfer = {
 };
 
 export type Buyback = { tx: string; executedAt: string; usdcSpent: number; frostyBurned: number };
-export type BuybackWeek = { weekStart: string; usdcFees: number; buyback: Buyback | null; current: boolean };
+/** A week from `weekStart` to `weekEnd` (ISO times): closed by its buyback, or still running (no buyback) up to now. */
+export type BuybackWeek = { weekStart: string; weekEnd: string; usdcFees: number; buyback: Buyback | null };
 export type FrostyBuybacks = { weeks: BuybackWeek[]; feesThisWeek: number; lastBuyback: Buyback | null };
 
 const same = (a: string | null, b: string) => a !== null && a.toLowerCase() === b.toLowerCase();
@@ -63,18 +65,6 @@ const dayStart = (day: string) => Date.parse(`${day}T00:00:00Z`);
 function units(raw: bigint, decimals: number): number {
 	const one = BigInt(10) ** BigInt(decimals);
 	return Number(raw / one) + Number(raw % one) / Number(one);
-}
-
-/** Monday 00:00 UTC of the week holding `date`. */
-export function weekStartOf(date: Date): Date {
-	const midnight = Math.floor(date.getTime() / DAY_MS) * DAY_MS;
-	const sinceMonday = (new Date(midnight).getUTCDay() + 6) % 7;
-	return new Date(midnight - sinceMonday * DAY_MS);
-}
-
-function oldestWeek(now: Date): number {
-	const back = weekStartOf(now).getTime() - (WEEKS_SHOWN - 1) * 7 * DAY_MS;
-	return Math.max(back, dayStart(RULE_START));
 }
 
 /** USDC fee income in USDC: incoming USDC, leaving out the senders in NOT_FEES. */
@@ -105,8 +95,7 @@ export function findBuybacks(outgoing: SafeTransfer[]): Buyback[] {
 }
 
 /** Several buybacks for one week add up; the row links the latest. */
-function combine(buybacks: Buyback[]): Buyback | null {
-	if (buybacks.length === 0) return null;
+function combine(buybacks: Buyback[]): Buyback {
 	return {
 		...buybacks[0],
 		usdcSpent: buybacks.reduce((s, b) => s + b.usdcSpent, 0),
@@ -114,10 +103,37 @@ function combine(buybacks: Buyback[]): Buyback | null {
 	};
 }
 
-/** The UTC days to read: from the oldest shown week (never before the rule started) to today. */
-export function dayKeys(now: Date): string[] {
+type Week = { start: number; end: number; buyback: Buyback | null };
+
+/**
+ * The latest weeks, newest first: each ends at its buyback, the first starts when the rule did (2026-12-07), and the
+ * current one runs from the last buyback to now. Buybacks on the same UTC day close one week together (a buy split
+ * over two transactions) and the week ends at the latest of them.
+ */
+export function weeksOf(now: Date, buybacks: Buyback[]): Week[] {
+	const sameDay: Buyback[][] = [];
+	for (const buyback of buybacks) {
+		const group = sameDay.at(-1);
+		if (group && group[0].executedAt.slice(0, 10) === buyback.executedAt.slice(0, 10)) group.push(buyback);
+		else sameDay.push([buyback]);
+	}
+	const weeks: Week[] = [];
+	let end = now.getTime();
+	let buyback: Buyback | null = null;
+	for (const group of sameDay) {
+		const at = Date.parse(group[0].executedAt);
+		weeks.push({ start: at, end, buyback });
+		end = at;
+		buyback = combine(group);
+	}
+	weeks.push({ start: dayStart(RULE_START), end, buyback });
+	return weeks.slice(0, WEEKS_SHOWN);
+}
+
+/** The UTC days to read: from the day `from` falls on to today. */
+export function dayKeys(from: number, now: Date): string[] {
 	const days: string[] = [];
-	for (let t = oldestWeek(now); t <= now.getTime(); t += DAY_MS) days.push(ymd(new Date(t)));
+	for (let t = dayStart(ymd(new Date(from))); t <= now.getTime(); t += DAY_MS) days.push(ymd(new Date(t)));
 	return days;
 }
 
@@ -126,30 +142,22 @@ export function isFinalDay(day: string, now: Date): boolean {
 	return dayStart(day) + DAY_MS + FINAL_AFTER_MS <= now.getTime();
 }
 
-/**
- * Week rows, newest first: a buyback run during week N+1 fills week N's row. The first week (2026-12-07) also counts
- * buybacks run during it: the founder ran the first one early, on 2026-12-11, for that week so far, and the Friday
- * 2026-12-18 top-up adds to it (founder 2026-12-11).
- */
+/** Week rows, newest first, each with the USDC fees received from its start up to (not at) its end. */
 export function summarize(now: Date, incomingByDay: Record<string, SafeTransfer[]>, outgoing: SafeTransfer[]): FrostyBuybacks {
-	const current = weekStartOf(now).getTime();
 	const buybacks = findBuybacks(outgoing);
-	const weeks: BuybackWeek[] = [];
-	for (let start = current; start >= oldestWeek(now); start -= 7 * DAY_MS) {
-		const incoming = Array.from({ length: 7 }, (_, i) => incomingByDay[ymd(new Date(start + i * DAY_MS))] ?? []).flat();
-		const from = start === dayStart(RULE_START) ? start : start + 7 * DAY_MS;
-		const paidFor = buybacks.filter((b) => {
-			const at = Date.parse(b.executedAt);
-			return at >= from && at < start + 14 * DAY_MS;
-		});
-		weeks.push({
-			weekStart: ymd(new Date(start)),
-			usdcFees: usdcFeeIncome(incoming),
-			buyback: combine(paidFor),
-			current: start === current,
-		});
-	}
-	return { weeks, feesThisWeek: weeks[0]?.usdcFees ?? 0, lastBuyback: buybacks[0] ?? null };
+	const incoming = Object.values(incomingByDay).flat();
+	const weeks = weeksOf(now, buybacks).map(({ start, end, buyback }) => ({
+		weekStart: new Date(start).toISOString(),
+		weekEnd: new Date(end).toISOString(),
+		usdcFees: usdcFeeIncome(
+			incoming.filter((t) => {
+				const at = Date.parse(t.executionDate);
+				return at >= start && at < end;
+			}),
+		),
+		buyback,
+	}));
+	return { weeks, feesThisWeek: weeks[0].usdcFees, lastBuyback: buybacks[0] ?? null };
 }
 
 export function incomingUrl(day: string): string {
@@ -235,12 +243,13 @@ const recentTransfers = unstable_cache(fetchSafeTransfers, ['frosty-safe-transfe
 
 export async function getFrostyBuybacks(now: Date = new Date()): Promise<FrostyBuybacks | null> {
 	try {
-		const days = dayKeys(now);
+		// Every buyback since the rule started: the weeks shown end at them, so they decide which days to read
+		const outgoing = await recentTransfers(outgoingUrl(RULE_START));
+		const oldest = weeksOf(now, findBuybacks(outgoing)).at(-1)!;
 		const incomingByDay: Record<string, SafeTransfer[]> = {};
-		for (const day of days) {
+		for (const day of dayKeys(oldest.start, now)) {
 			incomingByDay[day] = await (isFinalDay(day, now) ? finalTransfers : recentTransfers)(incomingUrl(day));
 		}
-		const outgoing = await recentTransfers(outgoingUrl(days[0]));
 		return summarize(now, incomingByDay, outgoing);
 	} catch {
 		return null;

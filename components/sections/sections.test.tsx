@@ -134,9 +134,8 @@ describe('FrostyDao', () => {
 	const BUYBACK = { tx: `0x${'b0'.repeat(32)}`, executedAt: '2026-12-14T10:00:00Z', usdcSpent: 2.2, frostyBurned: 520_000 };
 	const BUYBACKS: FrostyBuybacks = {
 		weeks: [
-			{ weekStart: '2026-12-21', usdcFees: 1.5, buyback: null, current: true },
-			{ weekStart: '2026-12-14', usdcFees: 3.05, buyback: null, current: false },
-			{ weekStart: '2026-12-07', usdcFees: 4.41, buyback: BUYBACK, current: false },
+			{ weekStart: '2026-12-14T10:00:00.000Z', weekEnd: '2026-12-17T12:00:00.000Z', usdcFees: 1.5, buyback: null },
+			{ weekStart: '2026-12-07T00:00:00.000Z', weekEnd: '2026-12-14T10:00:00.000Z', usdcFees: 4.41, buyback: BUYBACK },
 		],
 		feesThisWeek: 1.5,
 		lastBuyback: BUYBACK,
@@ -162,24 +161,16 @@ describe('FrostyDao', () => {
 		expect(within(buybackCard()).getByText(MESSAGES.en.frostyDao.buybacks.note)).toBeInTheDocument();
 	});
 
-	it('lists each week with its fees and what its buyback bought, due when not run yet', () => {
+	it('lists each week from its start to its buyback with its fees and what the buyback bought', () => {
 		renderWithMessages(<FrostyDao live={BURNED} buybacks={BUYBACKS} />);
 		const rows = within(buybackCard())
 			.getAllByRole('row')
 			.map((row) => within(row).queryAllByRole('cell').map((cell) => cell.textContent));
 		// ICU puts thin spaces around the dash of a date range
 		expect(rows.filter((cells) => cells.length > 0)).toEqual([
-			['Dec 21\u2009–\u200927', '$1.50', 'In progress'],
-			['Dec 14\u2009–\u200920', '$3.05', 'Buys Friday'],
-			['Dec 7\u2009–\u200913', '$4.41', '$2.20 → 520K FROSTY'],
+			['Dec 14\u2009–\u200917', '$1.50', 'In progress'],
+			['Dec 7\u2009–\u200914', '$4.41', '$2.20 → 520K FROSTY'],
 		]);
-	});
-
-	it('shows the buyback of a week still running instead of in progress', () => {
-		const running = { ...BUYBACKS, weeks: [{ weekStart: '2026-12-07', usdcFees: 4.47, buyback: BUYBACK, current: true }] };
-		renderWithMessages(<FrostyDao live={BURNED} buybacks={running} />);
-		const cells = within(buybackCard()).getAllByRole('cell').map((cell) => cell.textContent);
-		expect(cells).toEqual(['Dec 7\u2009–\u200913', '$4.47', '$2.20 → 520K FROSTY']);
 	});
 
 	it('says none yet before the first buyback', () => {
@@ -215,7 +206,7 @@ describe('FrostyDao', () => {
 		renderWithMessages(<FrostyDao live={BURNED} buybacks={BUYBACKS} />, locale);
 		const { buybacks } = MESSAGES[locale].frostyDao;
 		const card = screen.getByRole('region', { name: buybacks.title });
-		for (const key of ['burned', 'feesThisWeek', 'lastBuyback', 'colWeek', 'colFees', 'colBought', 'thisWeek', 'due', 'note', 'source'] as const) {
+		for (const key of ['burned', 'feesThisWeek', 'lastBuyback', 'colWeek', 'colFees', 'colBought', 'thisWeek', 'note', 'source'] as const) {
 			expect(within(card).getByText(buybacks[key])).toBeInTheDocument();
 		}
 	});

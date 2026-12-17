@@ -9,7 +9,7 @@ import {
 	outgoingUrl,
 	summarize,
 	usdcFeeIncome,
-	weekStartOf,
+	weeksOf,
 	type SafeTransfer,
 } from '@/lib/frostyBuybacks';
 import { SITE } from '@/lib/site';
@@ -70,16 +70,39 @@ const buybackRun = (tx: string, executionDate: string, usdc: string, frosty: str
 ];
 const FOUNDER = '0xaE51f2EfE70e57b994BE8F7f97C4dC824c51802a';
 
+// Real records from Safe's API, 2026-12-17: the first buyback (2026-12-11, $2.23 for half the fees so far) and the
+// first USDC fee after it
+const FIRST_BUYBACK_TX = '0x8743e25e284638681fde90ebc28c505dba06829d1a1bef82f92a8878fbaea2b9';
+const FIRST_BUYBACK_USDC: SafeTransfer = {
+	from: SAFE,
+	to: '0x498581fF718922c3f8e6A244956aF099B2652b2b',
+	tokenAddress: USDC,
+	value: '2229763',
+	executionDate: '2026-12-11T18:20:21Z',
+	transactionHash: FIRST_BUYBACK_TX,
+};
+const FIRST_BUYBACK_BURN: SafeTransfer = {
+	from: SAFE,
+	to: DEAD,
+	tokenAddress: SITE.frostyToken,
+	value: '403242000000000000000000',
+	executionDate: '2026-12-11T18:20:21Z',
+	transactionHash: FIRST_BUYBACK_TX,
+};
+const FIRST_BUYBACK = { tx: FIRST_BUYBACK_TX, executedAt: '2026-12-11T18:20:21Z', usdcSpent: 2.229763, frostyBurned: 403_242 };
+const FEE_AFTER_FIRST_BUYBACK: SafeTransfer = {
+	from: '0x4b70afCEba6F257525829d8A9B25198601F12fdB',
+	to: SAFE,
+	tokenAddress: USDC,
+	value: '7884',
+	executionDate: '2026-12-11T19:59:29Z',
+	transactionHash: '0xf3803a882d55756fd30a1e9d54c42dae392fa4ab7e5a3542df829da9acdb7262',
+};
+/** A made-up USDC fee at `executionDate`. */
+const feeAt = (executionDate: string, value: string): SafeTransfer => ({ ...ANT_VAULT_USDC_FEE, executionDate, value, transactionHash: `0x${executionDate}` });
+
 const page = (results: SafeTransfer[], next: string | null = null) =>
 	new Response(JSON.stringify({ count: results.length, next, previous: null, results }), { status: 200 });
-
-describe('weekStartOf', () => {
-	it('gives the Monday 00:00 UTC of the week', () => {
-		expect(weekStartOf(new Date('2026-12-10T18:00:00Z')).toISOString()).toBe('2026-12-07T00:00:00.000Z');
-		expect(weekStartOf(new Date('2026-12-13T23:59:59Z')).toISOString()).toBe('2026-12-07T00:00:00.000Z');
-		expect(weekStartOf(new Date('2026-12-14T00:00:00Z')).toISOString()).toBe('2026-12-14T00:00:00.000Z');
-	});
-});
 
 describe('usdcFeeIncome', () => {
 	it('sums USDC fees in USDC and leaves out other tokens', () => {
@@ -129,17 +152,13 @@ describe('findBuybacks', () => {
 });
 
 describe('dayKeys and isFinalDay', () => {
-	it('lists the days from the oldest shown week to today, never before the rule started', () => {
-		const days = dayKeys(new Date('2026-12-11T16:00:00Z'));
-		expect(days[0]).toBe('2026-12-07');
-		expect(days.at(-1)).toBe('2026-12-11');
-		expect(days).toHaveLength(5);
-	});
-
-	it('goes back four weeks at most', () => {
-		const days = dayKeys(new Date('2027-01-20T12:00:00Z'));
-		expect(days[0]).toBe('2026-12-28');
-		expect(days.at(-1)).toBe('2027-01-20');
+	it('lists the UTC days from the day a week starts on to today', () => {
+		expect(dayKeys(Date.parse('2026-12-11T18:20:21Z'), new Date('2026-12-14T00:30:00Z'))).toEqual([
+			'2026-12-11',
+			'2026-12-12',
+			'2026-12-13',
+			'2026-12-14',
+		]);
 	});
 
 	it('treats a day as final only two hours after it ended, so late indexing is not cached away', () => {
@@ -150,94 +169,75 @@ describe('dayKeys and isFinalDay', () => {
 });
 
 describe('summarize', () => {
-	it('shows this week so far with no buyback yet', () => {
+	it('shows the first week so far with no buyback yet', () => {
 		const summary = summarize(new Date('2026-12-11T16:00:00Z'), { '2026-12-11': [ANT_VAULT_USDC_FEE, SIGNER_DEPOSIT] }, [GMEC_OUT]);
-		expect(summary.weeks).toEqual([{ weekStart: '2026-12-07', usdcFees: 0.019064, buyback: null, current: true }]);
+		expect(summary.weeks).toEqual([
+			{ weekStart: '2026-12-07T00:00:00.000Z', weekEnd: '2026-12-11T16:00:00.000Z', usdcFees: 0.019064, buyback: null },
+		]);
 		expect(summary.feesThisWeek).toBeCloseTo(0.019064, 6);
 		expect(summary.lastBuyback).toBeNull();
 	});
 
-	it("puts a buyback run during the next week on the week it pays for", () => {
+	// Founder 2026-12-17: the Friday buyback burned half the fees up to it, so the fees after it belong to this week
+	it('ends a week at its buyback and counts the fees after it for the next week', () => {
 		const summary = summarize(
-			new Date('2026-12-15T09:00:00Z'),
-			{ '2026-12-11': [ANT_VAULT_USDC_FEE], '2026-12-15': [SNDK_VAULT_USDC_FEE] },
-			[BUYBACK_USDC, BUYBACK_BURN],
+			new Date('2026-12-17T12:00:00Z'),
+			{ '2026-12-11': [ANT_VAULT_USDC_FEE, FEE_AFTER_FIRST_BUYBACK], '2026-12-15': [feeAt('2026-12-15T09:00:00Z', '3000000')] },
+			[GMEC_OUT, FIRST_BUYBACK_USDC, FIRST_BUYBACK_BURN],
 		);
-		const buyback = { tx: BUYBACK_TX, executedAt: '2026-12-14T10:00:00Z', usdcSpent: 2.2, frostyBurned: 520_000 };
 		expect(summary.weeks).toEqual([
-			{ weekStart: '2026-12-14', usdcFees: 0.000127, buyback: null, current: true },
-			{ weekStart: '2026-12-07', usdcFees: 0.019064, buyback, current: false },
+			{ weekStart: '2026-12-11T18:20:21.000Z', weekEnd: '2026-12-17T12:00:00.000Z', usdcFees: 3.007884, buyback: null },
+			{ weekStart: '2026-12-07T00:00:00.000Z', weekEnd: '2026-12-11T18:20:21.000Z', usdcFees: 0.019064, buyback: FIRST_BUYBACK },
 		]);
-		expect(summary.lastBuyback).toEqual(buyback);
+		expect(summary.feesThisWeek).toBeCloseTo(3.007884, 6);
+		expect(summary.lastBuyback).toEqual(FIRST_BUYBACK);
 	});
 
-	it('adds up two buybacks run for the same week and links the latest', () => {
-		const first = buybackRun('0xe1', '2026-12-14T10:00:00Z', '2200000', '520000000000000000000000');
-		const second = buybackRun('0xe2', '2026-12-15T10:00:00Z', '2200000', '520000000000000000000000');
-		const week = summarize(new Date('2026-12-16T09:00:00Z'), {}, [...first, ...second]).weeks[1];
-		expect(week).toEqual({
-			weekStart: '2026-12-07',
-			usdcFees: 0,
-			buyback: { tx: '0xe2', executedAt: '2026-12-15T10:00:00Z', usdcSpent: 4.4, frostyBurned: 1_040_000 },
-			current: false,
-		});
+	it('counts a fee received in the second of the buyback for the next week', () => {
+		const atBuyback = feeAt('2026-12-11T18:20:21Z', '1000000');
+		const summary = summarize(new Date('2026-12-12T09:00:00Z'), { '2026-12-11': [atBuyback] }, [FIRST_BUYBACK_USDC, FIRST_BUYBACK_BURN]);
+		expect(summary.weeks.map((w) => w.usdcFees)).toEqual([1, 0]);
 	});
 
-	it('gives a buyback run two weeks later to the week after, not to this one', () => {
-		const late = buybackRun('0xe3', '2026-12-22T10:00:00Z', '1000000', '200000000000000000000000');
-		const summary = summarize(new Date('2026-12-23T09:00:00Z'), {}, late);
-		expect(summary.weeks.map((w) => [w.weekStart, w.buyback?.tx ?? null])).toEqual([
-			['2026-12-21', null],
-			['2026-12-14', '0xe3'],
-			['2026-12-07', null],
+	it('closes one week with the buybacks of one UTC day, adds them up and links the latest', () => {
+		const first = buybackRun('0xe1', '2026-12-18T10:00:00Z', '2200000', '520000000000000000000000');
+		const second = buybackRun('0xe2', '2026-12-18T16:00:00Z', '2200000', '520000000000000000000000');
+		const between = feeAt('2026-12-18T12:00:00Z', '500000');
+		const summary = summarize(new Date('2026-12-19T09:00:00Z'), { '2026-12-18': [between] }, [
+			FIRST_BUYBACK_USDC,
+			FIRST_BUYBACK_BURN,
+			...first,
+			...second,
 		]);
-	});
-
-	it('never fills a later week with a buyback run during that same week', () => {
-		const early = buybackRun('0xe4', '2026-12-23T10:00:00Z', '1000000', '200000000000000000000000');
-		const summary = summarize(new Date('2026-12-29T09:00:00Z'), {}, early);
-		expect(summary.weeks.map((w) => [w.weekStart, w.buyback?.tx ?? null])).toEqual([
-			['2026-12-28', null],
-			['2026-12-21', null],
-			['2026-12-14', '0xe4'],
-			['2026-12-07', null],
-		]);
-	});
-
-	// Founder 2026-12-11: the first buyback ran early, on 2026-12-11, for the week of 2026-12-07 so far; the Friday
-	// 2026-12-18 top-up covers the rest of that week. So the first week also counts buybacks run during it.
-	it('counts a buyback run during the first week for that week, shown while the week runs', () => {
-		const first = buybackRun('0xf1', '2026-12-11T15:00:00Z', '2229760', '519284000000000000000000');
-		const summary = summarize(new Date('2026-12-11T18:00:00Z'), { '2026-12-11': [ANT_VAULT_USDC_FEE] }, first);
 		expect(summary.weeks).toEqual([
+			{ weekStart: '2026-12-18T16:00:00.000Z', weekEnd: '2026-12-19T09:00:00.000Z', usdcFees: 0, buyback: null },
 			{
-				weekStart: '2026-12-07',
-				usdcFees: 0.019064,
-				buyback: { tx: '0xf1', executedAt: '2026-12-11T15:00:00Z', usdcSpent: 2.22976, frostyBurned: 519_284 },
-				current: true,
+				weekStart: '2026-12-11T18:20:21.000Z',
+				weekEnd: '2026-12-18T16:00:00.000Z',
+				usdcFees: 0.5,
+				buyback: { tx: '0xe2', executedAt: '2026-12-18T16:00:00Z', usdcSpent: 4.4, frostyBurned: 1_040_000 },
 			},
+			{ weekStart: '2026-12-07T00:00:00.000Z', weekEnd: '2026-12-11T18:20:21.000Z', usdcFees: 0, buyback: FIRST_BUYBACK },
+		]);
+		expect(summary.lastBuyback?.tx).toBe('0xe2');
+	});
+
+	it('keeps the week running past a Friday without a buyback', () => {
+		const summary = summarize(new Date('2026-12-21T09:00:00Z'), {}, [FIRST_BUYBACK_USDC, FIRST_BUYBACK_BURN]);
+		expect(summary.weeks.map((w) => [w.weekStart, w.weekEnd, w.buyback?.tx ?? null])).toEqual([
+			['2026-12-11T18:20:21.000Z', '2026-12-21T09:00:00.000Z', null],
+			['2026-12-07T00:00:00.000Z', '2026-12-11T18:20:21.000Z', FIRST_BUYBACK_TX],
 		]);
 	});
+});
 
-	it("adds the first week's early buyback and its Friday top-up together", () => {
-		const first = buybackRun('0xf1', '2026-12-11T15:00:00Z', '2229760', '519284000000000000000000');
-		const topUp = buybackRun('0xf2', '2026-12-18T16:00:00Z', '1000000', '200000000000000000000000');
-		const week = summarize(new Date('2026-12-19T09:00:00Z'), {}, [...first, ...topUp]).weeks[1];
-		expect(week.buyback).toEqual({ tx: '0xf2', executedAt: '2026-12-18T16:00:00Z', usdcSpent: 3.22976, frostyBurned: 719_284 });
-	});
-
-	it('shows the latest four weeks only', () => {
-		expect(summarize(new Date('2027-01-20T12:00:00Z'), {}, []).weeks.map((w) => w.weekStart)).toEqual([
-			'2027-01-18',
-			'2027-01-11',
-			'2027-01-04',
-			'2026-12-28',
-		]);
-	});
-
-	it('leaves a finished week without a buyback as not done yet', () => {
-		const summary = summarize(new Date('2026-12-14T09:00:00Z'), { '2026-12-11': [ANT_VAULT_USDC_FEE] }, []);
-		expect(summary.weeks[1]).toEqual({ weekStart: '2026-12-07', usdcFees: 0.019064, buyback: null, current: false });
+describe('weeksOf', () => {
+	it('gives the latest four weeks only', () => {
+		const fridays = ['2026-12-11', '2026-12-18', '2026-12-25', '2027-01-01', '2027-01-08'];
+		const buybacks = findBuybacks(fridays.flatMap((day, i) => buybackRun(`0xa${i}`, `${day}T16:00:00Z`, '1000000', '1000000000000000000')));
+		const weeks = weeksOf(new Date('2027-01-09T09:00:00Z'), buybacks);
+		expect(weeks.map((w) => new Date(w.start).toISOString().slice(0, 10))).toEqual(['2027-01-08', '2027-01-01', '2026-12-25', '2026-12-18']);
+		expect(weeks.map((w) => w.buyback?.tx ?? null)).toEqual([null, '0xa4', '0xa3', '0xa2']);
 	});
 });
 
@@ -367,6 +367,19 @@ describe('fetching', () => {
 		expect(result.status === 'fulfilled' && result.value?.feesThisWeek).toBeCloseTo(0.019064, 6);
 		expect(fetchMock).toHaveBeenCalledTimes(6);
 		for (let i = 1; i < sentAt.length; i++) expect(sentAt[i] - sentAt[i - 1]).toBeGreaterThanOrEqual(600);
+	});
+
+	it('reads the days from the start of the oldest week shown, after the buybacks', async () => {
+		const fridays = ['2026-12-11', '2026-12-18', '2026-12-25', '2027-01-01', '2027-01-08'];
+		const outgoing = fridays.flatMap((day, i) => buybackRun(`0xa${i}`, `${day}T16:00:00Z`, '1000000', '1000000000000000000'));
+		const fetchMock = vi.fn().mockImplementation(async (url: string) => page(url.includes('/transfers/?_from=') ? outgoing : []));
+		vi.stubGlobal('fetch', fetchMock);
+		await settle(getFrostyBuybacks(new Date('2027-01-09T09:00:00Z')));
+		const urls = fetchMock.mock.calls.map(([url]) => url);
+		expect(urls[0]).toBe(outgoingUrl('2026-12-07'));
+		expect(urls[1]).toBe(incomingUrl('2026-12-18'));
+		expect(urls.at(-1)).toBe(incomingUrl('2027-01-09'));
+		expect(urls).toHaveLength(1 + 23);
 	});
 
 	it.each([

@@ -2,7 +2,7 @@
 import { motion, type Variants } from 'framer-motion';
 import { Coins, Droplets, HandCoins } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
-import type { Buyback, FrostyBuybacks } from '@/lib/frostyBuybacks';
+import type { Buyback, BuybackWeek, FrostyBuybacks } from '@/lib/frostyBuybacks';
 import type { FrostyLive } from '@/lib/frostyLive';
 import { SITE } from '@/lib/site';
 
@@ -37,7 +37,6 @@ const COMPACT = { notation: 'compact', maximumFractionDigits: 2 } as const;
 const PERCENT = { style: 'percent', maximumFractionDigits: 2 } as const;
 const UTC_DAY = { month: 'short', day: 'numeric', timeZone: 'UTC' } as const;
 const FROSTY_SUPPLY = 1_000_000_000;
-const WEEK_END_MS = 6 * 86_400_000;
 
 // Founder 2026-12-11: the weekly buyback, live. Burned total from BaseStonk (the burn address's
 // balance); fees and buybacks from the Treasury Safe's public record, refreshed hourly. Each part
@@ -48,10 +47,7 @@ function Buybacks({ live, buybacks }: { live: FrostyLive | null; buybacks: Frost
 	const usd = (value: number) => format.number(value, USD);
 	const bought = (buyback: Buyback) =>
 		t('bought', { usdc: usd(buyback.usdcSpent), frosty: format.number(buyback.frostyBurned, COMPACT) });
-	const week = (weekStart: string) => {
-		const start = new Date(`${weekStart}T00:00:00Z`);
-		return format.dateTimeRange(start, new Date(start.getTime() + WEEK_END_MS), UTC_DAY);
-	};
+	const week = (row: BuybackWeek) => format.dateTimeRange(new Date(row.weekStart), new Date(row.weekEnd), UTC_DAY);
 	const burned = live?.burnedFrosty ?? null;
 	const last = buybacks?.lastBuyback ?? null;
 	return (
@@ -120,10 +116,10 @@ function Buybacks({ live, buybacks }: { live: FrostyLive | null; buybacks: Frost
 						<tbody>
 							{buybacks.weeks.map((row) => (
 								<tr key={row.weekStart} className='border-t border-white/5'>
-									<td className='py-2 pr-4 text-[#b1b7c3]'>{week(row.weekStart)}</td>
+									<td className='py-2 pr-4 text-[#b1b7c3]'>{week(row)}</td>
 									<td className='py-2 pr-4 text-right font-mono text-white tabular-nums'>{usd(row.usdcFees)}</td>
 									<td className='py-2 text-right font-mono text-white tabular-nums'>
-										{row.buyback ? bought(row.buyback) : row.current ? t('thisWeek') : t('due')}
+										{row.buyback ? bought(row.buyback) : t('thisWeek')}
 									</td>
 								</tr>
 							))}

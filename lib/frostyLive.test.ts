@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { FROSTY_LIVE_REVALIDATE_S, FROSTY_LIVE_URL, getFrostyLive, parseFrostyLive } from '@/lib/frostyLive';
+import {
+	FROSTY_FACTS_URL,
+	FROSTY_LIVE_REVALIDATE_S,
+	FROSTY_LIVE_URL,
+	getFrostyLive,
+	parseFrostyLive,
+	parseHolderPayouts,
+} from '@/lib/frostyLive';
 import { SITE } from '@/lib/site';
 
 // Trimmed from BaseStonk's real answer for FROSTY on 2026-12-09 (GET FROSTY_LIVE_URL), launch day
@@ -21,6 +28,26 @@ const RESPONSE = {
 
 const withToken = (changes: Record<string, unknown>) => ({ token: { ...RESPONSE.token, ...changes } });
 
+// Trimmed from BaseStonk's real facts snapshot for FROSTY, asOf 2026-12-20T00:16:27Z (GET FROSTY_FACTS_URL)
+const FACTS = {
+	chain: 'base',
+	address: '0x31157e407b20ebf7e05afce5e31512dfa4094222',
+	symbol: 'FROSTY',
+	asOf: '2026-12-20T00:16:27.640Z',
+	source: 'BaseStonk index: the token record and its on-chain dividend deliveries (Delivered events), priced at today\'s rates',
+	paidToHolders: { usd: 207.64799573226608, wallets: 75 },
+	yesterday: { day: '2026-12-19', paid: { usd: 2.977363226618368, wallets: 21 }, basket: null },
+};
+
+const withPaid = (changes: Record<string, unknown>) => ({ ...FACTS, paidToHolders: { ...FACTS.paidToHolders, ...changes } });
+
+/** A fetch that answers each BaseStonk URL with its own fresh Response, as the real one does. */
+function routedFetch(answers: Record<string, () => Promise<Response>>) {
+	return vi.fn((url: string) => answers[url]());
+}
+
+const json = (body: unknown, status = 200) => () => Promise.resolve(new Response(JSON.stringify(body), { status }));
+
 describe('parseFrostyLive', () => {
 	it('reads the four numbers the landing page shows', () => {
 		expect(parseFrostyLive(RESPONSE)).toEqual({
@@ -29,7 +56,28 @@ describe('parseFrostyLive', () => {
 			holders: 3,
 			volume24hUsd: 53.370237,
 			burnedFrosty: null,
+			paidToHolders: null,
 		});
+	});
+
+	it('reads the USDC paid to holders from the facts snapshot', () => {
+		expect(parseFrostyLive(RESPONSE, FACTS)?.paidToHolders).toEqual({ usd: 207.64799573226608, wallets: 75 });
+	});
+
+	it.each([
+		['no snapshot', null],
+		['a snapshot for another token', { ...FACTS, address: '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913' }],
+		['no payout record', { ...FACTS, paidToHolders: undefined }],
+		['a payout sent as text', withPaid({ usd: '207.65' })],
+		['a negative payout', withPaid({ usd: -1 })],
+		['a fractional wallet count', withPaid({ wallets: 7.5 })],
+		['a missing wallet count', withPaid({ wallets: undefined })],
+	])('keeps the live row without holder payouts for %s', (_, facts) => {
+		const live = parseFrostyLive(RESPONSE, facts);
+		expect(live).not.toBeNull();
+		expect(live?.priceUsd).toBe(RESPONSE.token.priceUsd);
+		expect(live?.paidToHolders).toBeNull();
+		expect(parseHolderPayouts(facts)).toBeNull();
 	});
 
 	// BaseStonk's `burnedTotal` on 2026-12-11 (wei), equal to FROSTY balanceOf(0x…dEaD) on chain
@@ -69,16 +117,43 @@ describe('getFrostyLive', () => {
 		vi.unstubAllGlobals();
 	});
 
-	it('asks BaseStonk for FROSTY and lets Next cache the answer for a minute', async () => {
-		const fetchMock = vi.fn().mockResolvedValue(new Response(JSON.stringify(RESPONSE), { status: 200 }));
+	it('asks BaseStonk for FROSTY and its facts and lets Next cache both answers for a minute', async () => {
+		const fetchMock = routedFetch({ [FROSTY_LIVE_URL]: json(RESPONSE), [FROSTY_FACTS_URL]: json(FACTS) });
 		vi.stubGlobal('fetch', fetchMock);
-		await expect(getFrostyLive()).resolves.toEqual(parseFrostyLive(RESPONSE));
+		const live = await getFrostyLive();
+		expect(live).toEqual(parseFrostyLive(RESPONSE, FACTS));
+		expect(live?.paidToHolders).toEqual({ usd: 207.64799573226608, wallets: 75 });
 		expect(FROSTY_LIVE_URL).toBe(`https://api.basestonk.io/api/v1/launchpad/tokens/${SITE.frostyToken}`);
-		expect(fetchMock).toHaveBeenCalledWith(
-			FROSTY_LIVE_URL,
-			expect.objectContaining({ next: { revalidate: FROSTY_LIVE_REVALIDATE_S }, signal: expect.any(AbortSignal) }),
-		);
+		expect(FROSTY_FACTS_URL).toBe(`https://api.basestonk.io/api/v1/launchpad/tokens/${SITE.frostyToken}/facts`);
+		expect(fetchMock).toHaveBeenCalledTimes(2);
+		for (const url of [FROSTY_LIVE_URL, FROSTY_FACTS_URL]) {
+			expect(fetchMock).toHaveBeenCalledWith(
+				url,
+				expect.objectContaining({ next: { revalidate: FROSTY_LIVE_REVALIDATE_S }, signal: expect.any(AbortSignal) }),
+			);
+		}
 		expect(FROSTY_LIVE_REVALIDATE_S).toBe(60);
+	});
+
+	it('keeps the market numbers when only the facts request fails', async () => {
+		vi.stubGlobal(
+			'fetch',
+			routedFetch({ [FROSTY_LIVE_URL]: json(RESPONSE), [FROSTY_FACTS_URL]: json('busy', 429) }),
+		);
+		const live = await getFrostyLive();
+		expect(live?.marketcapUsd).toBe(RESPONSE.token.marketcapUsd);
+		expect(live?.paidToHolders).toBeNull();
+	});
+
+	it('gives null when only the token request fails, even with facts', async () => {
+		vi.stubGlobal(
+			'fetch',
+			routedFetch({
+				[FROSTY_LIVE_URL]: () => Promise.reject(new DOMException('timed out', 'TimeoutError')),
+				[FROSTY_FACTS_URL]: json(FACTS),
+			}),
+		);
+		await expect(getFrostyLive()).resolves.toBeNull();
 	});
 
 	it('gives null when BaseStonk answers with an error status', async () => {

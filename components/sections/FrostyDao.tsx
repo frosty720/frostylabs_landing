@@ -136,13 +136,18 @@ function Buybacks({ live, buybacks }: { live: FrostyLive | null; buybacks: Frost
 export function FrostyDao({ live, buybacks }: { live: FrostyLive | null; buybacks: FrostyBuybacks | null }) {
 	const t = useTranslations('frostyDao');
 	const format = useFormatter();
-	// Founder 2026-12-09: FROSTY's market numbers from BaseStonk, shown only when the API answered
-	const stats = live
+	// Founder 2026-12-09: FROSTY's market numbers from BaseStonk, shown only when the API answered.
+	// Founder 2026-12-19: plus the USDC paid to holders so far, when BaseStonk's facts answered.
+	const paid = live?.paidToHolders ?? null;
+	const stats: { key: string; value: string; note?: string }[] = live
 		? [
 				{ key: 'price', value: format.number(live.priceUsd, { ...USD, maximumSignificantDigits: 3 }) },
 				{ key: 'marketCap', value: format.number(live.marketcapUsd, COMPACT_USD) },
 				{ key: 'holders', value: format.number(live.holders, { maximumFractionDigits: 0 }) },
 				{ key: 'volume24h', value: format.number(live.volume24hUsd, COMPACT_USD) },
+				...(paid
+					? [{ key: 'paidToHolders', value: format.number(paid.usd, USD), note: t('live.paidWallets', { count: paid.wallets }) }]
+					: []),
 			]
 		: [];
 	return (
@@ -196,11 +201,18 @@ export function FrostyDao({ live, buybacks }: { live: FrostyLive | null; buyback
 							</a>
 						</div>
 						{stats.length > 0 && (
-							<dl className='mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4'>
+							<dl
+								className={`mt-4 grid grid-cols-2 gap-4 ${stats.length > 4 ? 'sm:grid-cols-3 lg:grid-cols-5' : 'sm:grid-cols-4'}`}
+							>
 								{stats.map((stat) => (
 									<div key={stat.key}>
 										<dt className='mono-label text-[#8a919e]'>{t(`live.${stat.key}`)}</dt>
-										<dd className='mt-1 font-mono text-lg text-white tabular-nums'>{stat.value}</dd>
+										<dd className='mt-1 font-mono text-lg text-white tabular-nums'>
+											{stat.value}
+											{stat.note && (
+												<span className='mt-0.5 block font-sans text-xs text-[#8a919e]'>{stat.note}</span>
+											)}
+										</dd>
 									</div>
 								))}
 							</dl>

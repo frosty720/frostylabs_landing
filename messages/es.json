@@ -560,6 +560,8 @@
       "marketCap": "Capitalización",
       "holders": "Holders",
       "volume24h": "Volumen 24 h",
+      "paidToHolders": "Pagado a holders",
+      "paidWallets": "{count, plural, one {USDC a # wallet} other {USDC a # wallets}}",
       "source": "Datos de mercado de BaseStonk, actualizados cada minuto. No necesitas nada para usar ninguna de las dos plataformas.",
       "noData": "Los datos de mercado no están disponibles ahora. No necesitas nada para usar ninguna de las dos plataformas."
     },
@@ -607,7 +609,7 @@
       },
       {
         "title": "Recompensas en USDC",
-        "body": "La mitad de la porción del impuesto de FROSTY se paga a los holders en USDC, de forma automática. Sin staking, sin bloqueos."
+        "body": "La mitad de la porción del impuesto de FROSTY se paga en USDC, de forma automática, a los holders con al menos 10,000 FROSTY. Sin staking, sin bloqueos."
       },
       {
         "title": "Liquidez que solo crece",

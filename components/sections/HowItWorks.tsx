@@ -38,8 +38,11 @@ const STEPS: Step[] = [
 
 export function HowItWorks() {
 	const t = useTranslations('howItWorks');
+	// 2026-12-19: step 02's text starts 60 px to the right before it slides in, which made the
+	// whole page scroll sideways on phones and tablets until it was reached. Clip it here; `clip`
+	// (unlike `hidden`) makes no scroll container, so nothing else about the section changes.
 	return (
-		<section id='how' className='mx-auto max-w-6xl px-6 py-28'>
+		<section id='how' className='mx-auto max-w-6xl overflow-x-clip px-6 py-28'>
 			<span className='mono-label text-[#3c8aff]'>{t('eyebrow')}</span>
 			<h2 className='mt-3 text-4xl font-semibold tracking-tight md:text-5xl'>
 				{t('headingPrefix')}{' '}

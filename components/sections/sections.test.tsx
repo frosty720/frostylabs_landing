@@ -77,7 +77,14 @@ describe('FrostyDao', () => {
 	});
 
 	// BaseStonk's numbers for FROSTY on 2026-12-09, launch day
-	const LIVE = { priceUsd: 0.0000031269708673448608, marketcapUsd: 3126.970867344861, holders: 3, volume24hUsd: 53.370237, burnedFrosty: null };
+	const LIVE = { priceUsd: 0.0000031269708673448608, marketcapUsd: 3126.970867344861, holders: 3, volume24hUsd: 53.370237, burnedFrosty: null, paidToHolders: null };
+	// BaseStonk's facts snapshot for FROSTY, 2026-12-20 00:16 UTC
+	const PAID = { ...LIVE, paidToHolders: { usd: 207.64799573226608, wallets: 75 } };
+
+	const liveStats = (container: HTMLElement) =>
+		within(container.querySelector('dl') as HTMLElement)
+			.getAllByRole('term')
+			.map((term) => [term.textContent, term.nextElementSibling?.textContent]);
 
 	it('shows the market numbers from BaseStonk and links the contract to Basescan', () => {
 		const { container } = renderWithMessages(<FrostyDao live={LIVE} buybacks={null} />);
@@ -97,6 +104,45 @@ describe('FrostyDao', () => {
 		);
 		expect(screen.getByText(MESSAGES.en.frostyDao.live.source)).toBeInTheDocument();
 		expect(screen.queryByText(MESSAGES.en.frostyDao.live.noData)).not.toBeInTheDocument();
+	});
+
+	it('adds the USDC paid to holders and how many wallets got it', () => {
+		const { container } = renderWithMessages(<FrostyDao live={PAID} buybacks={null} />);
+		expect(liveStats(container)).toEqual([
+			['Price', '$0.00000313'],
+			['Market cap', '$3.1K'],
+			['Holders', '3'],
+			['24h volume', '$53.4'],
+			['Paid to holders', '$207.65USDC to 75 wallets'],
+		]);
+	});
+
+	it('says wallet, not wallets, when one wallet was paid', () => {
+		renderWithMessages(<FrostyDao live={{ ...LIVE, paidToHolders: { usd: 0.5, wallets: 1 } }} buybacks={null} />);
+		expect(screen.getByText('USDC to 1 wallet')).toBeInTheDocument();
+	});
+
+	it('leaves the holder payouts out when BaseStonk gave none', () => {
+		const { container } = renderWithMessages(<FrostyDao live={LIVE} buybacks={null} />);
+		expect(liveStats(container)).toHaveLength(4);
+		expect(screen.queryByText('Paid to holders')).not.toBeInTheDocument();
+	});
+
+	it.each(LOCALES)('labels the holder payouts in %s', (locale) => {
+		const { container } = renderWithMessages(<FrostyDao live={PAID} buybacks={null} />, locale);
+		const [label, value] = liveStats(container)[4];
+		expect(label).toBe(MESSAGES[locale].frostyDao.live.paidToHolders);
+		expect(value).toMatch(/207[.,]65/);
+		expect(value).toMatch(/USDC/);
+		expect(value).toMatch(/75/);
+	});
+
+	// BaseStonk's minHoldingTokens for FROSTY: 10,000 (checked 2026-12-10 and 2026-12-20)
+	it.each(LOCALES)('says holders need at least 10,000 FROSTY for USDC rewards in %s', (locale) => {
+		renderWithMessages(<FrostyDao live={null} buybacks={null} />, locale);
+		const body = MESSAGES[locale].frostyDao.pillars[1].body;
+		expect(body).toMatch(/10[, ]000 FROSTY/);
+		expect(screen.getByText(body)).toBeInTheDocument();
 	});
 
 	it('keeps the contract but hides the numbers when BaseStonk gave none', () => {

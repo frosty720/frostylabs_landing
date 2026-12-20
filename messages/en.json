@@ -560,6 +560,8 @@
       "marketCap": "Market cap",
       "holders": "Holders",
       "volume24h": "24h volume",
+      "paidToHolders": "Paid to holders",
+      "paidWallets": "{count, plural, one {USDC to # wallet} other {USDC to # wallets}}",
       "source": "Market data from BaseStonk, refreshed every minute. Nothing is required to use either platform.",
       "noData": "Market data is unavailable right now. Nothing is required to use either platform."
     },
@@ -607,7 +609,7 @@
       },
       {
         "title": "Holder rewards in USDC",
-        "body": "Half of FROSTY's tax share is paid to holders in USDC, automatically. No staking, no locking."
+        "body": "Half of FROSTY's tax share is paid in USDC, automatically, to holders with at least 10,000 FROSTY. No staking, no locking."
       },
       {
         "title": "Liquidity that only grows",

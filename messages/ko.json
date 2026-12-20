@@ -560,6 +560,8 @@
       "marketCap": "시가총액",
       "holders": "보유자",
       "volume24h": "24시간 거래량",
+      "paidToHolders": "홀더 지급액",
+      "paidWallets": "{count, plural, other {USDC, 지갑 #개에 지급}}",
       "source": "시장 데이터는 BaseStonk에서 가져오며 1분마다 갱신됩니다. 두 플랫폼 모두 쓰는 데 필요한 것은 없습니다.",
       "noData": "지금은 시장 데이터를 불러올 수 없습니다. 두 플랫폼 모두 쓰는 데 필요한 것은 없습니다."
     },
@@ -607,7 +609,7 @@
       },
       {
         "title": "USDC 홀더 보상",
-        "body": "FROSTY 세금 몫의 절반이 홀더에게 USDC로 자동 지급됩니다. 스테이킹도 잠금도 없습니다."
+        "body": "FROSTY 세금 몫의 절반이 10,000 FROSTY 이상 보유한 홀더에게 USDC로 자동 지급됩니다. 스테이킹도 잠금도 없습니다."
       },
       {
         "title": "계속 늘어나는 유동성",

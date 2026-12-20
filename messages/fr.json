@@ -560,6 +560,8 @@
       "marketCap": "Capitalisation",
       "holders": "Détenteurs",
       "volume24h": "Volume 24 h",
+      "paidToHolders": "Versé aux détenteurs",
+      "paidWallets": "{count, plural, one {USDC à # wallet} other {USDC à # wallets}}",
       "source": "Données de marché de BaseStonk, actualisées chaque minute. Rien n'est requis pour utiliser l'une ou l'autre plateforme.",
       "noData": "Les données de marché sont indisponibles pour le moment. Rien n'est requis pour utiliser l'une ou l'autre plateforme."
     },
@@ -607,7 +609,7 @@
       },
       {
         "title": "Récompenses en USDC",
-        "body": "La moitié de la part de taxe de FROSTY est versée aux détenteurs en USDC, automatiquement. Pas de staking, pas de verrouillage."
+        "body": "La moitié de la part de taxe de FROSTY est versée en USDC, automatiquement, aux détenteurs d'au moins 10 000 FROSTY. Pas de staking, pas de verrouillage."
       },
       {
         "title": "Une liquidité qui ne fait que croître",
